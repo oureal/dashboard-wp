@@ -32,7 +32,7 @@ def build(tx):
         if x.get('price') is not None:price=f"{num(x.get('price'))} {html.escape(str(x.get('price_currency','EUR')))}"
         fees_cell=eur(x.get('fees_eur')) if x.get('fees_eur') not in (None,0,0.0) else '–';dep='Depot 1' if x.get('depot')=='depot1' else 'Depot 2'
         name_html=f'<b>{name}</b>'+ (f'<div class="muted small">{detail}</div>' if detail else '')
-        amount_cell = eur(x.get("amount_eur")) if x.get("amount_eur") is not None else (f\'{x["amount_original"]:+.2f} {html.escape(x["amount_currency"])}\' if x.get("amount_original") is not None else "–")
+        amount_cell = eur(x.get("amount_eur")) if x.get("amount_eur") is not None else (f'{x["amount_original"]:+.2f} {html.escape(x["amount_currency"])}' if x.get("amount_original") is not None else "–")
         rows.append(f'<tr><td>{dede(x["date"])}</td><td>{dep}</td><td>{typ}</td><td>{name_html}</td><td>{qty}</td><td>{price}</td><td>{fees_cell}</td><td>{amount_cell}</td></tr>')
     return f'''<!-- TRANSACTIONS_START -->
 <section id="transactions" class="page">
