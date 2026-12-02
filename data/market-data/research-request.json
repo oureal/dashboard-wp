@@ -1,0 +1,300 @@
+{
+  "horizon": "2033-12-31",
+  "status": "pending",
+  "entries": [
+    {
+      "name": "Schneider Electric",
+      "country": "FR",
+      "sector": "Elektrifizierung / Automatisierung",
+      "previousSource": "https://stockanalysis.com/quote/epa/SU/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Linde",
+      "country": "IE",
+      "sector": "Industriegase",
+      "previousSource": "https://stockanalysis.com/stocks/lin/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "BlackRock",
+      "country": "US",
+      "sector": "Assetmanagement",
+      "previousSource": "https://stockanalysis.com/stocks/blk/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Siemens",
+      "country": "DE",
+      "sector": "Industrie / Automatisierung",
+      "previousSource": "https://stockanalysis.com/quote/etr/SIE/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "EQT AB",
+      "country": "SE",
+      "sector": "Private Equity",
+      "previousSource": "https://stockanalysis.com/quote/sto/EQT/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Thales",
+      "country": "FR",
+      "sector": "Verteidigung / Cybersecurity",
+      "previousSource": "https://stockanalysis.com/quote/epa/HO/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "3i Group",
+      "country": "GB",
+      "sector": "Beteiligungen",
+      "previousSource": "https://stockanalysis.com/quote/lon/III/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "L’Oréal",
+      "country": "FR",
+      "sector": "Kosmetik / Konsum",
+      "previousSource": "https://stockanalysis.com/quote/epa/OR/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Intuitive Surgical",
+      "country": "US",
+      "sector": "Medizintechnik",
+      "previousSource": "https://stockanalysis.com/stocks/isrg/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Rheinmetall",
+      "country": "DE",
+      "sector": "Verteidigung",
+      "previousSource": "https://stockanalysis.com/quote/etr/RHM/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Siemens Healthineers",
+      "country": "DE",
+      "sector": "Medizintechnik / Diagnostik",
+      "previousSource": "https://stockanalysis.com/quote/etr/SHL/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Ametek",
+      "country": "US",
+      "sector": "Elektrotechnik",
+      "previousSource": "https://stockanalysis.com/stocks/ame/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "HSBC",
+      "country": "GB",
+      "sector": "Banken",
+      "previousSource": "https://www.investing.com/equities/hsbc-holdings-consensus-estimates",
+      "kind": "equity"
+    },
+    {
+      "name": "Allianz",
+      "country": "DE",
+      "sector": "Versicherungen",
+      "previousSource": "https://stockanalysis.com/quote/etr/ALV/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "TotalEnergies",
+      "country": "FR",
+      "sector": "Energie",
+      "previousSource": "https://stockanalysis.com/quote/epa/TTE/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "BAE Systems",
+      "country": "GB",
+      "sector": "Verteidigung",
+      "previousSource": "https://stockanalysis.com/quote/lon/BA/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "O’Reilly Automotive",
+      "country": "US",
+      "sector": "Kfz-Ersatzteile",
+      "previousSource": "https://stockanalysis.com/stocks/orly/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "INDUS Holding",
+      "country": "DE",
+      "sector": "Mittelstand / Industrie",
+      "previousSource": "https://stockanalysis.com/quote/etr/INH/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Quanta Services",
+      "country": "US",
+      "sector": "Stromnetze / Infrastruktur",
+      "previousSource": "https://stockanalysis.com/stocks/pwr/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Siemens Energy",
+      "country": "DE",
+      "sector": "Energietechnik",
+      "previousSource": "https://stockanalysis.com/quote/etr/ENR/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Eli Lilly",
+      "country": "US",
+      "sector": "Pharma",
+      "previousSource": "https://stockanalysis.com/stocks/lly/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Henkel Vz.",
+      "country": "DE",
+      "sector": "Konsumgüter / Klebstoffe",
+      "previousSource": "https://stockanalysis.com/quote/etr/HEN3/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Imperial Brands",
+      "country": "GB",
+      "sector": "Tabak / Dividenden",
+      "previousSource": "https://stockanalysis.com/quote/lon/IMB/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Amazon",
+      "country": "US",
+      "sector": "Cloud / E-Commerce",
+      "previousSource": "https://stockanalysis.com/stocks/amzn/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Ecolab",
+      "country": "US",
+      "sector": "Wasser / Hygiene",
+      "previousSource": "https://stockanalysis.com/stocks/ecl/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Caterpillar",
+      "country": "US",
+      "sector": "Baumaschinen",
+      "previousSource": "https://stockanalysis.com/stocks/cat/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Danaher",
+      "country": "US",
+      "sector": "Life Sciences",
+      "previousSource": "https://stockanalysis.com/stocks/dhr/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "thyssenkrupp",
+      "country": "DE",
+      "sector": "Stahl / Industrie",
+      "previousSource": "https://stockanalysis.com/quote/etr/TKA/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Constellation Software",
+      "country": "CA",
+      "sector": "Branchensoftware",
+      "previousSource": "https://stockanalysis.com/quote/tsx/CSU/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "ASML",
+      "country": "NL",
+      "sector": "Halbleiteranlagen",
+      "previousSource": "https://stockanalysis.com/quote/ams/ASML/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Hannover Rück",
+      "country": "DE",
+      "sector": "Rückversicherung",
+      "previousSource": "https://stockanalysis.com/quote/etr/HNR1/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Alphabet",
+      "country": "US",
+      "sector": "Internet / Cloud",
+      "previousSource": "https://stockanalysis.com/stocks/googl/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Broadcom",
+      "country": "US",
+      "sector": "Halbleiter / Software",
+      "previousSource": "https://stockanalysis.com/stocks/avgo/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Amundi ETF LU1681041973",
+      "country": "LU",
+      "sector": "Europa-ETF",
+      "previousSource": null,
+      "kind": "etf"
+    },
+    {
+      "name": "Texas Instruments",
+      "country": "US",
+      "sector": "Halbleiter",
+      "previousSource": "https://stockanalysis.com/stocks/txn/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Berkshire Hathaway B",
+      "country": "US",
+      "sector": "Beteiligungen",
+      "previousSource": "https://stockanalysis.com/stocks/brk.b/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "3M",
+      "country": "US",
+      "sector": "Industrie / Werkstoffe / Sicherheit",
+      "previousSource": "https://stockanalysis.com/stocks/mmm/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "MTU Aero Engines",
+      "country": "DE",
+      "sector": "Luftfahrt / Triebwerke",
+      "previousSource": "https://stockanalysis.com/quote/etr/MTX/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Sanofi",
+      "country": "FR",
+      "sector": "Pharma",
+      "previousSource": "https://stockanalysis.com/quote/epa/SAN/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Roche",
+      "country": "CH",
+      "sector": "Pharma / Diagnostik",
+      "previousSource": "https://stockanalysis.com/quote/swx/ROP/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Friedrich Vorwerk",
+      "country": "DE",
+      "sector": "Energieinfrastruktur",
+      "previousSource": "https://stockanalysis.com/quote/etr/VH2/forecast/",
+      "kind": "equity"
+    },
+    {
+      "name": "Drägerwerk Vz.",
+      "country": "DE",
+      "sector": "Medizin- / Sicherheitstechnik",
+      "previousSource": "https://stockanalysis.com/quote/etr/DRW3/",
+      "kind": "equity"
+    }
+  ]
+}
