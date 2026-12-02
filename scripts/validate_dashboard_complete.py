@@ -114,9 +114,18 @@ def main() -> int:
     tbody = re.search(r'<tbody>(.*?)</tbody>', section.group(1), flags=re.S)
     assert tbody, "Transaction table body missing"
     rendered_rows = tbody.group(1).count("<tr>")
-    manual_effective = len(manual_tx)
-    source_manual_duplicates = sum(1 for x in depot2 if x.get("date") in {"2026-08-28","2026-09-09"} and x.get("name") in {"Amazon.com Inc.","Schneider Electric SE","boerse.de-Technologiefonds - T EUR ACC","boerse.de-Aktienfonds - V EUR ACC","iShares STOXX Europe 600 UCITS ETF (DE) EUR Acc","VanEck World Equal Weight Screened UCITS ETF","Einzahlung","Auszahlung"})
-    expected_rendered = expected_source + manual_effective - source_manual_duplicates
+    # Count the union of source and manual transactions using the renderer's identity.
+    def identity(x, depot):
+        return (x.get("date"), x.get("type"), x.get("depot", depot),
+                x.get("name"), round(float(x.get("amount_eur") or 0), 8))
+    seen = {identity(x, "depot1") for x in depot1}
+    seen.update(identity(x, "depot2") for x in depot2)
+    expected_rendered = expected_source
+    for x in manual_tx:
+        key = identity(x, x.get("depot"))
+        if key not in seen:
+            expected_rendered += 1
+            seen.add(key)
     assert f"{expected_rendered} Vorgänge" in html, "Rendered transaction badge is not derived from the effective ledger"
     assert rendered_rows == expected_rendered, f"Expected {expected_rendered} rendered transaction rows, got {rendered_rows}"
     assert "28.08.2026" in section.group(1) and "+1.000,00 €" in section.group(1), "Confirmed Depot 2 deposit missing"
