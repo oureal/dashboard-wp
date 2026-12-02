@@ -33,6 +33,46 @@
       "analystTarget": 1177,
       "analystCurrency": "EUR",
       "analystSource": "https://stockanalysis.com/quote/etr/RHM/forecast/"
+    },
+    {
+      "name": "Broadcom",
+      "analystCount": 50,
+      "currentPrice": 341.86,
+      "analystTarget": 521.05,
+      "analystCurrency": "USD",
+      "analystSource": "https://stockanalysis.com/stocks/avgo/forecast/"
+    },
+    {
+      "name": "Amazon",
+      "analystCount": 61,
+      "currentPrice": 262.48,
+      "analystTarget": 326.5,
+      "analystCurrency": "USD",
+      "analystSource": "https://stockanalysis.com/stocks/amzn/forecast/"
+    },
+    {
+      "name": "Danaher",
+      "analystCount": 24,
+      "currentPrice": 224.79,
+      "analystTarget": 259.86,
+      "analystCurrency": "USD",
+      "analystSource": "https://stockanalysis.com/stocks/dhr/forecast/"
+    },
+    {
+      "name": "Ecolab",
+      "analystCount": 24,
+      "currentPrice": 307.72,
+      "analystTarget": 342.95,
+      "analystCurrency": "USD",
+      "analystSource": "https://stockanalysis.com/stocks/ecl/forecast/"
+    },
+    {
+      "name": "Eli Lilly",
+      "analystCount": 31,
+      "currentPrice": 1400.2,
+      "analystTarget": 1483,
+      "analystCurrency": "USD",
+      "analystSource": "https://stockanalysis.com/stocks/lly/forecast/"
     }
   ]
 }
