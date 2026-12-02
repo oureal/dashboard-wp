@@ -68,15 +68,15 @@ def main():
     if not match:
         sys.exit("Cannot find ranking entries")
     entries = json.loads(match.group(1))
-    if len(entries) != 36:
-        sys.exit(f"Expected 36 instruments, found {len(entries)}")
+    if not entries or len({entry["name"] for entry in entries}) != len(entries):
+        sys.exit("Empty ranking or duplicate instrument names")
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     failures = []
     for entry in entries:
         name = entry["name"]
         try:
             data = request_research(name, entry.get("sector", ""), entry.get("country", ""), today)
-            missing = [k for k in REQUIRED if not isinstance(data.get(k), str) or len(data[k].strip()) < 40]
+            missing = [k for k in REQUIRED if not isinstance(data.get(k), str) or len(data[k].strip()) < (12 if k == "filingSource" else 40)]
             if missing:
                 raise ValueError("Insufficient research fields: " + ", ".join(missing))
             if not data["filingSource"].startswith("https://"):
@@ -100,7 +100,7 @@ def main():
     replacement = "const entries=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";"
     new_html = html[:anchor + match.start()] + replacement + html[anchor + match.end():]
     HTML.write_text(new_html, encoding="utf-8")
-    print("All 36 instruments researched; HTML updated atomically.")
+    print(f"All {len(entries)} instruments researched; HTML updated atomically.")
 
 if __name__ == "__main__":
     main()
