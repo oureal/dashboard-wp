@@ -39,8 +39,8 @@ const netContrib=Number(lastHistory.net_contributions||0),historyGain=Number(las
 let activeHistoryRange='y3',activeCheckpointMode='year';
 const historyKpis=[
  ['Gesamtdepot · '+endYear,eur.format(lastHistory.value),'Depot 1 + Depot 2'],
- ['Kumulierter Geldfluss',eur.format(netContrib),'Einzahlungen abzüglich Auszahlungen'],
  ['Wertzuwachs',eur.format(historyGain),historyPct==null?'nicht berechenbar':(historyGain>=0?'+':'')+pct.format(historyPct)],
+ ['Kumulierter Geldfluss',eur.format(netContrib),'Einzahlungen abzüglich Auszahlungen'],
  ['Dargestellter Zeitraum',startYear+' → '+endYear,'Jahre · Quartale']
 ];
 document.getElementById('historyKpis').innerHTML=historyKpis.map(x=>`<div class="card kpi"><div class="label">${{x[0]}}</div><div class="value">${{x[1]}}</div><div class="note">${{x[2]}}</div></div>`).join('');
@@ -135,6 +135,20 @@ def main():
     text = INDEX.read_text(encoding='utf-8')
     text = re.sub(r'/\* dynamic-history-labels-v2 \*/\s*\(function\(\)\{.*?\}\)\(\);\s*', '', text, flags=re.S)
     text = replace_script_block(text)
+    # The wealth card ends on its own line. The analysis runs to the end of the history page.
+    wealth_before_analysis = re.compile(
+        r'(?P<wealth>^ <div[^\n]*Ebene 1 · Vermögensstruktur[^\n]*id="wealthDonut"[^\n]*\n)'
+        r'(?P<analysis>^ <div[^\n]*Ebene 2 · Entwicklung & Detailanalyse[^\n]*\n.*?)(?=^</section>)',
+        flags=re.M | re.S,
+    )
+    text = wealth_before_analysis.sub(
+        lambda match: (
+            match['analysis'].replace('Ebene 2 ·', 'Ebene 1 ·', 1)
+            + match['wealth'].replace('Ebene 1 ·', 'Ebene 2 ·', 1)
+        ),
+        text,
+        count=1,
+    )
     text = re.sub(r'\s*<div class="notice small" style="margin-top:18px">.*?</div>', '', text, count=1, flags=re.S)
     text = re.sub(r'/\* history-period-controls-v1 \*/.*?(?=</style>)', '', text, flags=re.S)
     text = text.replace('</style>', CONTROLS_CSS + '</style>', 1)

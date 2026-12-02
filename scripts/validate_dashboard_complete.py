@@ -83,7 +83,12 @@ def main() -> int:
     assert "Direktbestand nach ISIN-Landcode" not in html, "Obsolete country breakdown still present"
     assert "Vermögensbausteine" in html and "Wertpapiere" in html, "Investment structure summary missing"
     assert "Kumulierter Geldfluss" in html, "Cumulative cash-flow wording missing"
-    assert "Ebene 1 · Vermögensstruktur" in html and "Ebene 2 · Entwicklung & Detailanalyse" in html, "Two-level wealth overview missing"
+    analysis = html.index("Ebene 1 · Entwicklung & Detailanalyse")
+    wealth = html.index("Ebene 2 · Vermögensstruktur")
+    assert analysis < html.index('id="historyNotes"') < wealth < html.index('id="wealthDonut"'), "Incorrect history section order"
+    kpis = html.split("const historyKpis=[", 1)[1].split("];", 1)[0]
+    labels = re.findall(r"^\s*\['([^']+)'", kpis, flags=re.M)
+    assert labels == ["Gesamtdepot · ", "Wertzuwachs", "Kumulierter Geldfluss", "Dargestellter Zeitraum"], "Incorrect history KPI order"
     assert "net_contributions" in html, "Cash-flow series missing from rendered dashboard"
     assert "history-quarter-label" in html and "Q${q}" in html, "Quarter-axis renderer missing"
     assert "checkpointRows" in html and "H${half}" in html, "Checkpoint renderer missing"
