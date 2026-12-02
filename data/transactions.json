@@ -3,6 +3,77 @@
   "source_note": "Historische Onvista-Musterdepot-Transaktionen. Sie verändern den aktuellen Dashboard-Bestand nicht automatisch.",
   "transactions": [
     {
+      "date": "2026-12-04",
+      "type": "KESt-Verlustausgleich",
+      "name": "VanEck ETF (Valuta)",
+      "amount_eur": 1.27,
+      "depot": "depot2",
+      "source": "Recovered from commit f0c5c83681c317f2e2b994ce3301568db214857c"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "Einzahlung",
+      "name": "Einzahlung",
+      "amount_eur": 1500,
+      "depot": "depot2",
+      "source": "Recovered from commit f0c5c83681c317f2e2b994ce3301568db214857c"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "Verkauf",
+      "name": "VanEck World Equal Weight Screened UCITS ETF",
+      "isin": "NL0010408704",
+      "quantity": 185,
+      "price": 42.685,
+      "price_currency": "EUR",
+      "amount_eur": 7885.13,
+      "depot": "depot2",
+      "source": "Recovered from commit f0c5c83681c317f2e2b994ce3301568db214857c"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "Kauf",
+      "name": "iShares Global Titans 50",
+      "isin": "DE0006289382",
+      "quantity": 25,
+      "price": 113.5,
+      "price_currency": "EUR",
+      "amount_eur": -2844.1,
+      "depot": "depot2",
+      "source": "Recovered from commit f0c5c83681c317f2e2b994ce3301568db214857c"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "Kauf",
+      "name": "iShares MSCI World Value Factor",
+      "isin": "IE00BP3QZB59",
+      "quantity": 75,
+      "price": 69.47,
+      "price_currency": "EUR",
+      "amount_eur": -5219.35,
+      "depot": "depot2",
+      "source": "Recovered from commit f0c5c83681c317f2e2b994ce3301568db214857c"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "Ausschüttung",
+      "name": "iShares MSCI World Value Factor",
+      "isin": "IE00BP3QZB59",
+      "amount_eur": null,
+      "amount_original": -28.1,
+      "amount_currency": "USD",
+      "depot": "depot2",
+      "source": "Recovered from commit f0c5c83681c317f2e2b994ce3301568db214857c"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "Auszahlung",
+      "name": "Auszahlung",
+      "amount_eur": -2.72,
+      "depot": "depot2",
+      "source": "Recovered from commit f0c5c83681c317f2e2b994ce3301568db214857c"
+    },
+    {
       "date": "2026-11-20",
       "type": "Kauf",
       "name": "iShares Edge MSCI World Value Factor UCITS ETF",
