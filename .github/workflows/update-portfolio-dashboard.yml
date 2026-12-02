@@ -16,6 +16,7 @@ name: Update portfolio dashboard
       - "scripts/apply_dashboard_theme_v2.py"
       - "scripts/update_dashboard_data.py"
       - "scripts/research_coverage.py"
+      - "scripts/research_all_instruments.py"
       - "scripts/update_movers_data.py"
       - "scripts/update_transactions_data.py"
       - "scripts/reconstruct_portfolio_history.py"
@@ -45,7 +46,7 @@ jobs:
   update-portfolio:
     name: Validate, update and publish portfolio data
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -182,6 +183,16 @@ jobs:
 
       - name: Apply persistent light and dark dashboard themes
         run: python scripts/apply_dashboard_theme_v2.py
+
+      - name: Refresh full ranking fundamental research
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::warning::Full research not performed: OPENAI_API_KEY is not configured."
+          else
+            python scripts/research_all_instruments.py
+          fi
 
       - name: Validate all eight dashboard pages
         run: python scripts/validate_dashboard_complete.py
