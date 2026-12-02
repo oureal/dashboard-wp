@@ -3,111 +3,111 @@
   "prices": [
     {
       "instrument_id": "berkshire-hathaway-b",
-      "price": "571.0426025390625",
+      "price": "571.8350219726562",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "BRK-B",
       "exchange": "NYSE",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:37.791673Z",
+      "fetched_at": "2026-12-02T14:47:02.770038Z",
       "status": "fresh",
-      "valuation_price_eur": "525.7589319453327193955932617"
+      "valuation_price_eur": "526.4313195374597283762501478"
     },
     {
       "instrument_id": "xetra-gold",
-      "price": "108.06999969482422",
+      "price": "108.0",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "4GLD.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:38.187924Z",
+      "fetched_at": "2026-12-02T14:47:03.333817Z",
       "status": "fresh",
-      "valuation_price_eur": "108.06999969482422"
+      "valuation_price_eur": "108.0"
     },
     {
       "instrument_id": "allianz",
-      "price": "468.70001220703125",
+      "price": "469.20001220703125",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "ALV.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:38.456193Z",
+      "fetched_at": "2026-12-02T14:47:03.702652Z",
       "status": "fresh",
-      "valuation_price_eur": "468.70001220703125"
+      "valuation_price_eur": "469.20001220703125"
     },
     {
       "instrument_id": "microsoft",
-      "price": "469.8284912109375",
+      "price": "473.0450134277344",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "MSFT",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:38.721792Z",
+      "fetched_at": "2026-12-02T14:47:04.052607Z",
       "status": "fresh",
-      "valuation_price_eur": "432.5710982652162668157348633"
+      "valuation_price_eur": "435.4852379630665521743749261"
     },
     {
       "instrument_id": "eli-lilly",
-      "price": "1411.300048828125",
+      "price": "1417.5",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "LLY",
       "exchange": "NYSE",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:39.028302Z",
+      "fetched_at": "2026-12-02T14:47:04.479074Z",
       "status": "fresh",
-      "valuation_price_eur": "1299.383974202719365905639648"
+      "valuation_price_eur": "1304.95049580931660800"
     },
     {
       "instrument_id": "siemens",
-      "price": "259.95001220703125",
+      "price": "259.8500061035156",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "SIE.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:39.293283Z",
+      "fetched_at": "2026-12-02T14:47:05.067028Z",
       "status": "fresh",
-      "valuation_price_eur": "259.95001220703125"
+      "valuation_price_eur": "259.8500061035156"
     },
     {
       "instrument_id": "hsbc",
-      "price": "15.562000274658203",
+      "price": "15.541999816894531",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "HBC1.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:39.586833Z",
+      "fetched_at": "2026-12-02T14:47:05.566534Z",
       "status": "fresh",
-      "valuation_price_eur": "15.562000274658203"
+      "valuation_price_eur": "15.541999816894531"
     },
     {
       "instrument_id": "apple",
-      "price": "351.19500732421875",
+      "price": "351.0",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "AAPL",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:39.838370Z",
+      "fetched_at": "2026-12-02T14:47:06.171839Z",
       "status": "fresh",
-      "valuation_price_eur": "323.3452480328451115358459473"
+      "valuation_price_eur": "323.13059896230696960"
     },
     {
       "instrument_id": "linde",
-      "price": "520.322509765625",
+      "price": "520.739990234375",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "LIN",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:40.082018Z",
+      "fetched_at": "2026-12-02T14:47:06.653376Z",
       "status": "fresh",
-      "valuation_price_eur": "479.0609418371313821998779297"
+      "valuation_price_eur": "479.3932334702549169750000000"
     },
     {
       "instrument_id": "boerse-de-aktienfonds",
@@ -117,7 +117,7 @@
       "provider_symbol": "LU2115464500",
       "exchange": "Stuttgart (EUWAX)",
       "market_time": "2026-12-02",
-      "fetched_at": "2026-12-02T14:38:40.361633Z",
+      "fetched_at": "2026-12-02T14:47:06.911825Z",
       "status": "fresh",
       "isin": "LU2115464500",
       "valuation_price_eur": "148.01",
@@ -125,15 +125,15 @@
     },
     {
       "instrument_id": "ishares-global-titans-50",
-      "price": "113.66000366210938",
+      "price": "113.5199966430664",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "EXI2.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:40.578102Z",
+      "fetched_at": "2026-12-02T14:47:07.267671Z",
       "status": "fresh",
-      "valuation_price_eur": "113.66000366210938"
+      "valuation_price_eur": "113.5199966430664"
     },
     {
       "instrument_id": "boerse-de-technologiefonds",
@@ -143,7 +143,7 @@
       "provider_symbol": "LU2479335734",
       "exchange": "Stuttgart (EUWAX)",
       "market_time": "2026-12-02",
-      "fetched_at": "2026-12-02T14:38:40.804517Z",
+      "fetched_at": "2026-12-02T14:47:08.740254Z",
       "status": "fresh",
       "isin": "LU2479335734",
       "valuation_price_eur": "145.39",
@@ -151,221 +151,221 @@
     },
     {
       "instrument_id": "nvidia",
-      "price": "150.7899932861328",
+      "price": "150.9600067138672",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "NVDA",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:41.018125Z",
+      "fetched_at": "2026-12-02T14:47:09.092843Z",
       "status": "fresh",
-      "valuation_price_eur": "138.8323488749474411323493779"
+      "valuation_price_eur": "138.9737817344894296871874630"
     },
     {
       "instrument_id": "amd",
-      "price": "458.3349914550781",
+      "price": "461.1650085449219",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "AMD",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:41.215298Z",
+      "fetched_at": "2026-12-02T14:47:09.478935Z",
       "status": "fresh",
-      "valuation_price_eur": "421.9890328832534235427627206"
+      "valuation_price_eur": "424.5485055030712970618749261"
     },
     {
       "instrument_id": "ishares-core-msci-world",
-      "price": "130.28500366210938",
+      "price": "130.35000610351562",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "EUNL.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:41.420811Z",
+      "fetched_at": "2026-12-02T14:47:09.864892Z",
       "status": "fresh",
-      "valuation_price_eur": "130.28500366210938"
+      "valuation_price_eur": "130.35000610351562"
     },
     {
       "instrument_id": "alphabet-c",
-      "price": "292.3299865722656",
+      "price": "292.8299865722656",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "GOOG",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:41.627418Z",
+      "fetched_at": "2026-12-02T14:47:10.189368Z",
       "status": "fresh",
-      "valuation_price_eur": "269.1482226237476122896987557"
+      "valuation_price_eur": "269.5792847727079502256250739"
     },
     {
       "instrument_id": "micron-technology",
-      "price": "725.1655883789062",
+      "price": "730.5518798828125",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "MU",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:41.875376Z",
+      "fetched_at": "2026-12-02T14:47:10.517807Z",
       "status": "fresh",
-      "valuation_price_eur": "667.6599671099356144279570818"
+      "valuation_price_eur": "672.5460584603206231125000000"
     },
     {
       "instrument_id": "ishares-msci-world-value-factor",
-      "price": "69.5199966430664",
+      "price": "69.6500015258789",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "IS3S.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:42.064267Z",
+      "fetched_at": "2026-12-02T14:47:10.884127Z",
       "status": "fresh",
-      "valuation_price_eur": "69.5199966430664"
+      "valuation_price_eur": "69.6500015258789"
     },
     {
       "instrument_id": "wisdomtree-physical-bitcoin",
-      "price": "13.051",
+      "price": "13.064",
       "currency": "EUR",
       "provider": "simple_page",
       "provider_symbol": "WBIT",
       "exchange": "Baader Trading",
       "market_time": "2019-11-26",
-      "fetched_at": "2026-12-02T14:38:42.725536Z",
+      "fetched_at": "2026-12-02T14:47:14.019355Z",
       "status": "fresh",
       "isin": "GB00BJYDH287",
-      "valuation_price_eur": "13.051",
+      "valuation_price_eur": "13.064",
       "source_url": "https://www.onvista.de/derivate/ETCs/166422207-A3GKGK-GB00BJYDH287"
     },
     {
       "instrument_id": "marvell-technology",
-      "price": "151.17990112304688",
+      "price": "151.6699981689453",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "MRVL",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:42.966788Z",
+      "fetched_at": "2026-12-02T14:47:14.325647Z",
       "status": "fresh",
-      "valuation_price_eur": "139.1913370257116193633297801"
+      "valuation_price_eur": "139.6273998659353166253125370"
     },
     {
       "instrument_id": "tsmc-adr",
-      "price": "372.30499267578125",
+      "price": "372.635009765625",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "TSM",
       "exchange": "NYSE",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:43.201921Z",
+      "fetched_at": "2026-12-02T14:47:14.709848Z",
       "status": "fresh",
-      "valuation_price_eur": "342.7812118339170319141540527"
+      "valuation_price_eur": "343.0477888885798094250000000"
     },
     {
       "instrument_id": "broadcom",
-      "price": "338.6199951171875",
+      "price": "338.2699890136719",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "AVGO",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:43.430446Z",
+      "fetched_at": "2026-12-02T14:47:15.071687Z",
       "status": "fresh",
-      "valuation_price_eur": "311.7674341223391737344360352"
+      "valuation_price_eur": "311.4113508859282030118749261"
     },
     {
       "instrument_id": "siemens-energy",
-      "price": "128.6199951171875",
+      "price": "128.5399932861328",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "ENR.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:43.643626Z",
+      "fetched_at": "2026-12-02T14:47:15.368572Z",
       "status": "fresh",
-      "valuation_price_eur": "128.6199951171875"
+      "valuation_price_eur": "128.5399932861328"
     },
     {
       "instrument_id": "amazon",
-      "price": "264.07000732421875",
+      "price": "264.79998779296875",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "AMZN",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:43.833062Z",
+      "fetched_at": "2026-12-02T14:47:15.791548Z",
       "status": "fresh",
-      "valuation_price_eur": "243.1292593446742037983459473"
+      "valuation_price_eur": "243.7748679793548894187500000"
     },
     {
       "instrument_id": "schneider-electric",
-      "price": "233.0",
+      "price": "232.6999969482422",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "SU.PA",
       "exchange": "Paris",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:44.072348Z",
+      "fetched_at": "2026-12-02T14:47:16.172778Z",
       "status": "fresh",
-      "valuation_price_eur": "233.0"
+      "valuation_price_eur": "232.6999969482422"
     },
     {
       "instrument_id": "ishares-stoxx-europe-600-acc",
-      "price": "7.926000118255615",
+      "price": "7.919000148773193",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "EXIE.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:44.275644Z",
+      "fetched_at": "2026-12-02T14:47:16.501763Z",
       "status": "fresh",
-      "valuation_price_eur": "7.926000118255615"
+      "valuation_price_eur": "7.919000148773193"
     },
     {
       "instrument_id": "vaneck-world-equal-weight",
-      "price": "42.7599983215332",
+      "price": "42.79999923706055",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "TSWE.AS",
       "exchange": "Amsterdam",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:44.508425Z",
+      "fetched_at": "2026-12-02T14:47:16.906392Z",
       "status": "fresh",
-      "valuation_price_eur": "42.7599983215332"
+      "valuation_price_eur": "42.79999923706055"
     },
     {
       "instrument_id": "asml",
-      "price": "1211.4000244140625",
+      "price": "1209.800048828125",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "ASML.AS",
       "exchange": "Amsterdam",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:44.774715Z",
+      "fetched_at": "2026-12-02T14:47:17.250257Z",
       "status": "fresh",
-      "valuation_price_eur": "1211.4000244140625"
+      "valuation_price_eur": "1209.800048828125"
     },
     {
       "instrument_id": "intuitive-surgical",
-      "price": "417.2250061035156",
+      "price": "417.9599914550781",
       "currency": "USD",
       "provider": "yfinance",
       "provider_symbol": "ISRG",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-02T00:00:00-05:00",
-      "fetched_at": "2026-12-02T14:38:44.965620Z",
+      "fetched_at": "2026-12-02T14:47:17.678007Z",
       "status": "fresh",
-      "valuation_price_eur": "384.1390688094306491644546151"
+      "valuation_price_eur": "384.7739668978919925381250739"
     },
     {
       "instrument_id": "thales",
-      "price": "243.0",
+      "price": "243.3000030517578",
       "currency": "EUR",
       "provider": "yfinance",
       "provider_symbol": "HO.PA",
       "exchange": "Paris",
       "market_time": "2026-12-02T00:00:00+01:00",
-      "fetched_at": "2026-12-02T14:38:45.240033Z",
+      "fetched_at": "2026-12-02T14:47:18.186967Z",
       "status": "fresh",
-      "valuation_price_eur": "243.0"
+      "valuation_price_eur": "243.3000030517578"
     }
   ],
   "warnings": []
