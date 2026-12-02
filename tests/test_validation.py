@@ -68,15 +68,28 @@ def test_confirmed_quantities_and_identifiers_are_complete():
         item["id"]: item
         for item in json.loads((ROOT / "data/portfolio/instruments.yml").read_text())["instruments"]
     }
+    # Baseline quantities as of 2026-11-20; reconcile subsequent settled orders.
+    ledger = json.loads((ROOT / "data/transactions.json").read_text())["transactions"]
+    def expected_quantity(quantity, isin):
+        result = float(quantity)
+        for tx in ledger:
+            if tx["date"] > "2026-11-20" and tx.get("isin") == isin and tx.get("type") in {"Kauf", "Verkauf"}:
+                result += float(tx["quantity"]) * (1 if tx["type"] == "Kauf" else -1)
+        return result
+    def check_quantity(instrument_id, quantity, isin):
+        expected = expected_quantity(quantity, isin)
+        assert expected >= 0
+        actual = float(holdings[instrument_id]["quantity"]) if instrument_id in holdings else 0
+        assert actual == expected, instrument_id
     for instrument_id, (quantity, isin, wkn) in legacy_confirmed.items():
-        assert holdings[instrument_id]["quantity"] == quantity
+        check_quantity(instrument_id, quantity, isin)
         assert instruments[instrument_id]["isin"] == isin
         assert instruments[instrument_id]["wkn"] == wkn
         assert instruments[instrument_id]["ticker"] is None
         assert instruments[instrument_id]["exchange"] is None
         assert instruments[instrument_id]["price_source"] is None
     for instrument_id, (quantity, isin, wkn) in new_confirmed.items():
-        assert holdings[instrument_id]["quantity"] == quantity
+        check_quantity(instrument_id, quantity, isin)
         assert instruments[instrument_id]["isin"] == isin
         assert instruments[instrument_id]["wkn"] == wkn
         assert instruments[instrument_id]["ticker"]
