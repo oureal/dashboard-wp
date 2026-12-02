@@ -1,0 +1,38 @@
+{
+  "asOf": "2026-12-02",
+  "status": "partial",
+  "entries": [
+    {
+      "name": "EQT AB",
+      "analystCount": 14,
+      "currentPrice": 308.2,
+      "analystTarget": 371.76,
+      "analystCurrency": "SEK",
+      "analystSource": "https://stockanalysis.com/quote/sto/EQT/forecast/"
+    },
+    {
+      "name": "Intuitive Surgical",
+      "analystCount": 35,
+      "currentPrice": 416.49,
+      "analystTarget": 487.72,
+      "analystCurrency": "USD",
+      "analystSource": "https://stockanalysis.com/stocks/isrg/forecast/"
+    },
+    {
+      "name": "L’Oréal",
+      "analystCount": 24,
+      "currentPrice": 450.8,
+      "analystTarget": 449.92,
+      "analystCurrency": "EUR",
+      "analystSource": "https://stockanalysis.com/quote/epa/OR/forecast/"
+    },
+    {
+      "name": "Rheinmetall",
+      "analystCount": 22,
+      "currentPrice": 773,
+      "analystTarget": 1177,
+      "analystCurrency": "EUR",
+      "analystSource": "https://stockanalysis.com/quote/etr/RHM/forecast/"
+    }
+  ]
+}
