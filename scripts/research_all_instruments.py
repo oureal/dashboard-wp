@@ -5,6 +5,8 @@ import json
 import math
 import re
 import time
+import urllib.request
+import urllib.parse
 from pathlib import Path
 import yfinance as yf
 
@@ -59,6 +61,7 @@ def main():
             entries.append(dict(name=item["name"],country=item.get("country",""),sector=item.get("sector",""),source="Watchlist",status="Watchlist",rank=len(entries)+1,thesis="Nicht neu recherchiert",risk="Nicht neu recherchiert",valuationType="EPS",baseGrowth=0))
     for e in entries:
         name=e["name"]; symbol=SYMBOLS.get(name)
+        if name=="Roche": symbol="ROG.SW"
         info=state["completed"].get(name)
         if info is None and symbol:
             for attempt in range(3):
@@ -83,6 +86,17 @@ def main():
         a=e.setdefault("deepAnalysis",{})
         metrics={k:number(info.get(k)) for k in FIELDS if number(info.get(k)) is not None}
         a["automaticMetrics"]=metrics
+        filing=a.get("filingSource")
+        a["primarySourceVerified"]=False
+        if filing and urllib.parse.urlparse(filing).scheme=="https":
+            try:
+                req=urllib.request.Request(filing,headers={"User-Agent":"Mozilla/5.0"})
+                with urllib.request.urlopen(req,timeout=8) as response:
+                    a["primarySourceReachable"]=200<=response.status<300
+            except Exception:
+                a["primarySourceReachable"]=False
+        a["primarySourceCheckAsOf"]=today
+        a["primarySourceCheckNote"]="Erreichbarkeit ist keine inhaltliche Prüfung; bisherige Berichtsangaben bleiben historisch."
         a["automaticSource"]=url
         a["automaticAsOf"]=today
         a["automaticStatus"]="Daten erhoben" if metrics else "Keine Fundamentaldaten verfügbar"
@@ -135,6 +149,18 @@ def main():
             elif fee is not None and assets is not None:
                 quality=1+int(fee<=.01)+int(fee<=.005)+int(assets>=100e6)+int(assets>=1e9)
             fit_note="Produktanteil am Depot: "+(f"{weight:.1%}" if weight is not None else "unbekannt")+". Vollständige Überschneidungsanalyse erfordert aktuelle Fondsbestände."
+            if iid:
+                contributions=[(c["name"],float(c.get("sources",{}).get(iid,0)),float(c["total"])) for c in portfolio["companies"] if float(c.get("sources",{}).get(iid,0))>0]
+                covered=sum(x[1] for x in contributions)
+                overlapping=sum(x[1] for x in contributions if x[2]-x[1]>0.01)
+                position_value=(weight or 0)*total
+                if position_value>0 and covered>0:
+                    coverage=min(1,covered/position_value)
+                    overlap=overlapping/covered
+                    a["fundOverlap"]={"coverage":coverage,"overlap":overlap,"asOf":today,"source":"Persistierte Portfolio-Look-through-Daten; kein Nachweis aktueller Fondsbestände"}
+                    fit_note+=f" Erfasster Look-through {coverage:.1%}; Überschneidung innerhalb erfasster Bestände {overlap:.1%}."
+                    if coverage>=.8:
+                        fit=max(1,min(5,round(5-3*overlap-2*min(1,(weight or 0)/.2))))
             a["productMetrics"]={k:info[k] for k in ("annualReportExpenseRatio","totalAssets","beta3Year","threeYearAverageReturn","fiveYearAverageReturn","morningStarOverallRating","category") if k in info}
             a["analystContext"]="Einzelaktien-Konsens für Fonds/ETPs nicht anwendbar."
         e["fit"]=fit
@@ -143,6 +169,7 @@ def main():
         pe=number(info.get("forwardPE"))
         valuation=0 if pe is None or pe<=0 else 2 if pe<=15 else 1 if pe<=25 else -1 if pe>40 else 0
         score=fit+quality+valuation+max(-3,min(3,upside/10)) if fit is not None and quality is not None and upside is not None else None
+        if kind in ("ETF","MUTUALFUND") and fit is not None and quality is not None: score=fit+quality
         e["rankingScore"]=score
         e["priority"]="Nicht vollständig bewertbar" if score is None else "A · zuerst prüfen" if score>=10 else "B · beobachten" if score>=7 else "C · nachrangig"
         e["reviewAsOf"]=today
