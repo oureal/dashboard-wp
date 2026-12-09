@@ -22,6 +22,23 @@ def save(p, data):
     t=p.with_suffix(".tmp")
     t.write_text(json.dumps(data,ensure_ascii=False,allow_nan=False),encoding="utf-8")
     t.replace(p)
+def check_primary_source_link(analysis, today):
+    """Update link metadata only. Content verification is supplied by reviewed evidence."""
+    filing = analysis.get("filingSource")
+    reachable = None
+    if isinstance(filing, str):
+        try:
+            if urllib.parse.urlparse(filing).scheme == "https":
+                reachable = False
+                request = urllib.request.Request(filing, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(request, timeout=8) as response:
+                    reachable = 200 <= response.status < 300
+        except (OSError, ValueError):
+            reachable = False
+    analysis["primarySourceReachable"] = reachable
+    analysis["primarySourceCheckAsOf"] = today
+    analysis["primarySourceCheckNote"] = "Erreichbarkeit ist keine inhaltliche Prüfung; der Prüfstatus des Inhalts bleibt unverändert."
+
 def main():
     html=HTML.read_text(encoding="utf-8")
     anchor=html.index("<!-- investment-ranking-v2:start -->")
@@ -53,7 +70,13 @@ def main():
         e["isin"]=inst.get("isin")
         if name not in SYMBOLS and mappings.get(iid,{}).get("primary_provider","yfinance")=="yfinance":
             SYMBOLS[name]=mappings.get(iid,{}).get("symbol")
-    entries=[e for e in entries if e["name"]!="Alphabet" or not any(x["name"]=="Alphabet (Klasse C)" for x in entries)]
+    # Only discard the legacy unclassified duplicate, not the Champions share class.
+    has_alphabet_c = any(e["name"] == "Alphabet (Klasse C)" for e in entries)
+    if has_alphabet_c:
+        entries = [
+            e for e in entries
+            if e["name"] != "Alphabet" or e.get("championWkn") == "A14Y6F"
+        ]
     request=json.loads((ROOT/"data/market-data/research-request.json").read_text())
     for item in request["entries"]:
         if item["name"]=="Alphabet" and any(e["name"]=="Alphabet (Klasse C)" for e in entries): continue
@@ -103,17 +126,7 @@ def main():
         a=e.setdefault("deepAnalysis",{})
         metrics={k:number(info.get(k)) for k in FIELDS if number(info.get(k)) is not None}
         a["automaticMetrics"]=metrics
-        filing=a.get("filingSource")
-        a["primarySourceVerified"]=False
-        if filing and urllib.parse.urlparse(filing).scheme=="https":
-            try:
-                req=urllib.request.Request(filing,headers={"User-Agent":"Mozilla/5.0"})
-                with urllib.request.urlopen(req,timeout=8) as response:
-                    a["primarySourceReachable"]=200<=response.status<300
-            except Exception:
-                a["primarySourceReachable"]=False
-        a["primarySourceCheckAsOf"]=today
-        a["primarySourceCheckNote"]="Erreichbarkeit ist keine inhaltliche Prüfung; bisherige Berichtsangaben bleiben historisch."
+        check_primary_source_link(a, today)
         a["automaticSource"]=url
         a["automaticAsOf"]=today
         a["automaticStatus"]="Daten erhoben" if metrics else "Keine Fundamentaldaten verfügbar"
