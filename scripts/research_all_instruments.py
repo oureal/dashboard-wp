@@ -51,8 +51,10 @@ def main():
         e["isin"]=inst.get("isin")
         if name not in SYMBOLS and mappings.get(iid,{}).get("primary_provider","yfinance")=="yfinance":
             SYMBOLS[name]=mappings.get(iid,{}).get("symbol")
+    entries=[e for e in entries if e["name"]!="Alphabet" or not any(x["name"]=="Alphabet (Klasse C)" for x in entries)]
     request=json.loads((ROOT/"data/market-data/research-request.json").read_text())
     for item in request["entries"]:
+        if item["name"]=="Alphabet" and any(e["name"]=="Alphabet (Klasse C)" for e in entries): continue
         if not any(e["name"]==item["name"] for e in entries):
             entries.append(dict(name=item["name"],country=item.get("country",""),sector=item.get("sector",""),source="Watchlist",status="Watchlist",rank=len(entries)+1,thesis="Nicht neu recherchiert",risk="Nicht neu recherchiert",valuationType="EPS",baseGrowth=0))
     for e in entries:
@@ -109,6 +111,7 @@ def main():
         exposure=sum(float(c["total"]) for c in matches)/total
         sector=sector_alias.get(info.get("sector"),info.get("sector"))
         sector_weight=sectors.get(norm(sector or ""))
+        if sector_weight is None and sector in sector_alias.values(): sector_weight=0.0
         kind=info.get("quoteType")
         if kind=="EQUITY" and sector_weight is not None:
             fit=5 if sector_weight<.08 else 4 if sector_weight<.15 else 3 if sector_weight<.25 else 2
