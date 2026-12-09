@@ -1,0 +1,406 @@
+{
+  "source": "boerse.de Aktienbrief 641, Seiten 8–9",
+  "asOf": "2026-09-25",
+  "entries": [
+    {
+      "name": "3i Group",
+      "wkn": "A0MU9Q"
+    },
+    {
+      "name": "Abbott Laboratories",
+      "wkn": "850103"
+    },
+    {
+      "name": "Advanced Micro Devices",
+      "wkn": "863186"
+    },
+    {
+      "name": "Allianz",
+      "wkn": "840400"
+    },
+    {
+      "name": "Alphabet",
+      "wkn": "A14Y6F"
+    },
+    {
+      "name": "Amazon",
+      "wkn": "906866"
+    },
+    {
+      "name": "Ametek",
+      "wkn": "908668"
+    },
+    {
+      "name": "Amphenol",
+      "wkn": "882749"
+    },
+    {
+      "name": "Apple",
+      "wkn": "865985"
+    },
+    {
+      "name": "Arista Networks",
+      "wkn": "A40V33"
+    },
+    {
+      "name": "Arthur J. Gallagher",
+      "wkn": "869761"
+    },
+    {
+      "name": "ASML Holding",
+      "wkn": "A1J4U4"
+    },
+    {
+      "name": "Atoss Software",
+      "wkn": "510440"
+    },
+    {
+      "name": "AutoZone",
+      "wkn": "881531"
+    },
+    {
+      "name": "Axon Enterprise",
+      "wkn": "A2DPZU"
+    },
+    {
+      "name": "Balchem",
+      "wkn": "905650"
+    },
+    {
+      "name": "Berkshire Hathaway B",
+      "wkn": "A0YJQ2"
+    },
+    {
+      "name": "BlackRock",
+      "wkn": "A40PW4"
+    },
+    {
+      "name": "Booking Holdings",
+      "wkn": "A2JEXP"
+    },
+    {
+      "name": "Boston Scientific",
+      "wkn": "884113"
+    },
+    {
+      "name": "Broadcom",
+      "wkn": "A2JG9Z"
+    },
+    {
+      "name": "Cadence",
+      "wkn": "873567"
+    },
+    {
+      "name": "Casella Waste Systems",
+      "wkn": "910249"
+    },
+    {
+      "name": "Caterpillar",
+      "wkn": "850598"
+    },
+    {
+      "name": "Cintas",
+      "wkn": "880205"
+    },
+    {
+      "name": "Comfort Systems USA",
+      "wkn": "907784"
+    },
+    {
+      "name": "Constellation Software",
+      "wkn": "A0JM27"
+    },
+    {
+      "name": "Costco Wholesale",
+      "wkn": "888351"
+    },
+    {
+      "name": "CTS Eventim",
+      "wkn": "547030"
+    },
+    {
+      "name": "Danaher",
+      "wkn": "866197"
+    },
+    {
+      "name": "Deutsche Börse",
+      "wkn": "581005"
+    },
+    {
+      "name": "Ecolab",
+      "wkn": "854545"
+    },
+    {
+      "name": "Edwards Lifesciences",
+      "wkn": "936853"
+    },
+    {
+      "name": "Eli Lilly",
+      "wkn": "858560"
+    },
+    {
+      "name": "Elmos Semiconductor",
+      "wkn": "567710"
+    },
+    {
+      "name": "EMCOR Group",
+      "wkn": "898814"
+    },
+    {
+      "name": "Fastenal",
+      "wkn": "887891"
+    },
+    {
+      "name": "FICO",
+      "wkn": "873369"
+    },
+    {
+      "name": "Games Workshop Group",
+      "wkn": "900512"
+    },
+    {
+      "name": "Graco",
+      "wkn": "859357"
+    },
+    {
+      "name": "Hannover Rück",
+      "wkn": "840221"
+    },
+    {
+      "name": "Hermès",
+      "wkn": "886670"
+    },
+    {
+      "name": "Home Depot",
+      "wkn": "866953"
+    },
+    {
+      "name": "Howmet Aerospace",
+      "wkn": "A2PZ2D"
+    },
+    {
+      "name": "IDEXX Laboratories",
+      "wkn": "888210"
+    },
+    {
+      "name": "Intuitive Surgical",
+      "wkn": "888024"
+    },
+    {
+      "name": "Itochu",
+      "wkn": "855471"
+    },
+    {
+      "name": "ITW",
+      "wkn": "861219"
+    },
+    {
+      "name": "Jabil",
+      "wkn": "886423"
+    },
+    {
+      "name": "KLA Corp.",
+      "wkn": "865884"
+    },
+    {
+      "name": "Lam Research",
+      "wkn": "A40L1V"
+    },
+    {
+      "name": "Lindt Sprüngli",
+      "wkn": "870503"
+    },
+    {
+      "name": "LSE Group",
+      "wkn": "A0JEJF"
+    },
+    {
+      "name": "Lonza Group",
+      "wkn": "928619"
+    },
+    {
+      "name": "LVMH",
+      "wkn": "853292"
+    },
+    {
+      "name": "L´Oréal",
+      "wkn": "853888"
+    },
+    {
+      "name": "Mastercard",
+      "wkn": "A0F602"
+    },
+    {
+      "name": "McDonald's",
+      "wkn": "856958"
+    },
+    {
+      "name": "MercadoLibre",
+      "wkn": "A0MYNP"
+    },
+    {
+      "name": "Mettler-Toledo",
+      "wkn": "910553"
+    },
+    {
+      "name": "Microsoft",
+      "wkn": "870747"
+    },
+    {
+      "name": "Mitsui & Co",
+      "wkn": "853656"
+    },
+    {
+      "name": "Monolithic Power Systems",
+      "wkn": "A0DLC4"
+    },
+    {
+      "name": "Moody‘s",
+      "wkn": "915246"
+    },
+    {
+      "name": "Motorola Solutions",
+      "wkn": "A0YHMA"
+    },
+    {
+      "name": "MSCI Inc.",
+      "wkn": "A0M63R"
+    },
+    {
+      "name": "MTU Aero Engines",
+      "wkn": "A0D9PT"
+    },
+    {
+      "name": "Münchener Rück",
+      "wkn": "843002"
+    },
+    {
+      "name": "Nasdaq Inc.",
+      "wkn": "813516"
+    },
+    {
+      "name": "Nemetschek",
+      "wkn": "645290"
+    },
+    {
+      "name": "Netflix",
+      "wkn": "552484"
+    },
+    {
+      "name": "NextEra Energy",
+      "wkn": "A1CZ4H"
+    },
+    {
+      "name": "Nvidia",
+      "wkn": "918422"
+    },
+    {
+      "name": "O'Reilly Automotive",
+      "wkn": "A1H5JY"
+    },
+    {
+      "name": "Old Dominion Freight Line",
+      "wkn": "923655"
+    },
+    {
+      "name": "Parker-Hannifin",
+      "wkn": "855950"
+    },
+    {
+      "name": "Progressive",
+      "wkn": "865496"
+    },
+    {
+      "name": "Quanta Services",
+      "wkn": "912294"
+    },
+    {
+      "name": "Republic Services",
+      "wkn": "915201"
+    },
+    {
+      "name": "RWE",
+      "wkn": "703712"
+    },
+    {
+      "name": "S&P Global",
+      "wkn": "A2AHZ7"
+    },
+    {
+      "name": "SAP",
+      "wkn": "716460"
+    },
+    {
+      "name": "ServiceNow",
+      "wkn": "A1JX4P"
+    },
+    {
+      "name": "Sherwin-Williams",
+      "wkn": "856050"
+    },
+    {
+      "name": "Siemens",
+      "wkn": "723610"
+    },
+    {
+      "name": "Stryker",
+      "wkn": "864952"
+    },
+    {
+      "name": "Swiss Life",
+      "wkn": "778237"
+    },
+    {
+      "name": "Synopsys",
+      "wkn": "883703"
+    },
+    {
+      "name": "T-Mobile US",
+      "wkn": "A1T7LU"
+    },
+    {
+      "name": "Talanx",
+      "wkn": "TLX100"
+    },
+    {
+      "name": "Texas Instruments",
+      "wkn": "852654"
+    },
+    {
+      "name": "Thermo Fisher",
+      "wkn": "857209"
+    },
+    {
+      "name": "TJX Companies",
+      "wkn": "854854"
+    },
+    {
+      "name": "Trane Technologies",
+      "wkn": "A2P09K"
+    },
+    {
+      "name": "TSMC",
+      "wkn": "909800"
+    },
+    {
+      "name": "Union Pacific",
+      "wkn": "858144"
+    },
+    {
+      "name": "Visa",
+      "wkn": "A0NC7B"
+    },
+    {
+      "name": "Walmart",
+      "wkn": "860853"
+    },
+    {
+      "name": "Waste Management",
+      "wkn": "893579"
+    },
+    {
+      "name": "Yum! Brands",
+      "wkn": "909190"
+    }
+  ]
+}
