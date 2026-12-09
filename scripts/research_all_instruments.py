@@ -29,10 +29,32 @@ def main():
     state={"date":today,"completed":{}}
     if CHECKPOINT.exists():
         old=json.loads(CHECKPOINT.read_text())
-        if old.get("date")==today and old.get("provider")=="yfinance-v2": state=old
+        if old.get("date")==today and old.get("provider")=="yfinance-v3": state=old
     state["provider"]="yfinance-v2"
     if not any(e["name"]=="Markel Group" for e in entries):
         entries.append(dict(name="Markel Group",country="US",sector="Versicherungen / Beteiligungen",source="1",status="Watchlist",fit=3,quality=3,rankingScore=0,priority="Prüfen",rank=len(entries)+1,valuationType="EPS",baseGrowth=5,thesis="Spezialversicherung und Beteiligungen",risk="Schadeninflation und Kapitalmarktrisiko",instrumentId=None,assetKey=None))
+    portfolio=json.loads((ROOT/"data/generated/dry-run-portfolio.json").read_text())
+    instruments=json.loads((ROOT/"data/portfolio/instruments.yml").read_text())["instruments"]
+    mappings={x["instrument_id"]:x for x in json.loads((ROOT/"data/market-data/yahoo-mappings.yml").read_text())["mappings"]}
+    held={p["instrument_id"] for p in portfolio["positions"] if p["quantity"]>0}
+    aliases_by_id={"eli-lilly":"Eli Lilly","nvidia":"NVIDIA","alphabet-c":"Alphabet (Klasse C)","tsmc-adr":"TSMC ADR","siemens-energy":"Siemens Energy","amazon":"Amazon","schneider-electric":"Schneider Electric","ishares-stoxx-europe-600-acc":"iShares STOXX Europe 600 UCITS ETF","ishares-core-msci-world":"iShares Core MSCI World UCITS ETF","ishares-msci-world-value-factor":"iShares Edge MSCI World Value Factor UCITS ETF","ishares-global-titans-50":"iShares Dow Jones Global Titans 50 UCITS ETF","boerse-de-aktienfonds":"boerse.de-Aktienfonds V EUR","asml":"ASML","intuitive-surgical":"Intuitive Surgical","thales":"Thales"}
+    for inst in instruments:
+        iid=inst["id"]
+        if iid not in held: continue
+        name=aliases_by_id.get(iid,inst["name"])
+        e=next((x for x in entries if x["name"]==name or x.get("instrumentId")==iid),None)
+        if e is None:
+            e=dict(name=name,country="",sector="Nicht zugeordnet",source="Depot",status="Depot",rank=len(entries)+1,thesis="Bestandsposition",risk="Produktspezifische Risiken prüfen",valuationType="NAV",baseGrowth=0)
+            entries.append(e)
+        e["instrumentId"]=iid
+        e["assetType"]=inst["asset_type"]
+        e["isin"]=inst.get("isin")
+        if name not in SYMBOLS and mappings.get(iid,{}).get("primary_provider","yfinance")=="yfinance":
+            SYMBOLS[name]=mappings.get(iid,{}).get("symbol")
+    request=json.loads((ROOT/"data/market-data/research-request.json").read_text())
+    for item in request["entries"]:
+        if not any(e["name"]==item["name"] for e in entries):
+            entries.append(dict(name=item["name"],country=item.get("country",""),sector=item.get("sector",""),source="Watchlist",status="Watchlist",rank=len(entries)+1,thesis="Nicht neu recherchiert",risk="Nicht neu recherchiert",valuationType="EPS",baseGrowth=0))
     for e in entries:
         name=e["name"]; symbol=SYMBOLS.get(name)
         info=state["completed"].get(name)
@@ -41,7 +63,7 @@ def main():
                 try:
                     raw=yf.Ticker(symbol).get_info()
                     if not raw.get("symbol") or raw["symbol"].upper()!=symbol.upper(): raise ValueError("Symbol nicht bestätigt")
-                    keys=set(FIELDS)|{"currentPrice","regularMarketPrice","currency","financialCurrency","numberOfAnalystOpinions","targetMeanPrice","recommendationKey","quoteType","trailingEps","regularMarketTime","sector","industry","longName","shortName"}
+                    keys=set(FIELDS)|{"currentPrice","regularMarketPrice","currency","financialCurrency","numberOfAnalystOpinions","targetMeanPrice","recommendationKey","quoteType","trailingEps","regularMarketTime","sector","industry","longName","shortName","beta3Year","yield","threeYearAverageReturn","fiveYearAverageReturn","morningStarRiskRating","morningStarOverallRating","fundFamily","category"}
                     info={k:v for k,v in raw.items() if k in keys and (isinstance(v,str) or number(v) is not None)}
                     if not (number(info.get("currentPrice")) or number(info.get("regularMarketPrice"))): raise ValueError("Kein Kurs")
                     state["completed"][name]=info; save(CHECKPOINT,state); break
@@ -100,6 +122,18 @@ def main():
             v=number(info.get(field))
             if v is not None: checks.append(v>threshold)
         quality=round(1+4*sum(checks)/len(checks)) if kind=="EQUITY" and len(checks)>=3 else None
+        if kind in ("ETF","MUTUALFUND") or e.get("assetType") in ("etf","fund","etc","etp"):
+            iid=e.get("instrumentId")
+            weight=sum(float(p["market_value_eur"]) for p in portfolio["positions"] if p["instrument_id"]==iid)/total if iid else None
+            fee=number(info.get("annualReportExpenseRatio"))
+            assets=number(info.get("totalAssets"))
+            rating=number(info.get("morningStarOverallRating"))
+            if rating is not None and 1<=rating<=5: quality=round(rating)
+            elif fee is not None and assets is not None:
+                quality=1+int(fee<=.01)+int(fee<=.005)+int(assets>=100e6)+int(assets>=1e9)
+            fit_note="Produktanteil am Depot: "+(f"{weight:.1%}" if weight is not None else "unbekannt")+". Vollständige Überschneidungsanalyse erfordert aktuelle Fondsbestände."
+            a["productMetrics"]={k:info[k] for k in ("annualReportExpenseRatio","totalAssets","beta3Year","threeYearAverageReturn","fiveYearAverageReturn","morningStarOverallRating","category") if k in info}
+            a["analystContext"]="Einzelaktien-Konsens für Fonds/ETPs nicht anwendbar."
         e["fit"]=fit
         e["quality"]=quality
         upside=number(e.get("analystUpside"))
