@@ -3,6 +3,7 @@
 No partial HTML writes. Every instrument must have fresh sourced research.
 """
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -16,6 +17,7 @@ HTML = ROOT / "index.html"
 START = "<!-- investment-ranking-v2:start -->"
 MODEL = os.environ.get("RESEARCH_MODEL", "gpt-4.1")
 API_KEY = os.environ.get("OPENAI_API_KEY")
+CHECKPOINT = ROOT / 'data/generated/research-checkpoint.json'
 REQUIRED = ("businessDrivers", "monitoring", "portfolioOverlap", "bear", "base",
             "bull", "filing", "filingSource", "fundamentalConclusion",
             "valuationModel", "analystDisagreement", "analystContext")
@@ -72,10 +74,31 @@ def main():
         sys.exit("Empty ranking or duplicate instrument names")
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     failures = []
+    identity = hashlib.sha256(json.dumps([(e['name'], e.get('sector'), e.get('country')) for e in entries], ensure_ascii=False).encode()).hexdigest()
+    checkpoint = {'date': today, 'identity': identity, 'model': MODEL, 'completed': {}}
+    if CHECKPOINT.exists():
+        previous = json.loads(CHECKPOINT.read_text(encoding='utf-8'))
+        if all(previous.get(k) == checkpoint[k] for k in ('date', 'identity', 'model')):
+            checkpoint = previous
+    def save():
+        CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
+        tmp = CHECKPOINT.with_suffix('.tmp')
+        tmp.write_text(json.dumps(checkpoint, ensure_ascii=False), encoding='utf-8')
+        tmp.replace(CHECKPOINT)
+    save()
     for entry in entries:
         name = entry["name"]
         try:
-            data = request_research(name, entry.get("sector", ""), entry.get("country", ""), today)
+            data = checkpoint['completed'].get(name)
+            if data is None:
+                for attempt in range(3):
+                    try:
+                        data = request_research(name, entry.get('sector', ''), entry.get('country', ''), today)
+                        break
+                    except Exception:
+                        if attempt == 2:
+                            raise
+                        time.sleep(10 * (2 ** attempt))
             missing = [k for k in REQUIRED if not isinstance(data.get(k), str) or len(data[k].strip()) < (12 if k == "filingSource" else 40)]
             if missing:
                 raise ValueError("Insufficient research fields: " + ", ".join(missing))
@@ -86,6 +109,8 @@ def main():
             with urllib.request.urlopen(req, timeout=30) as response:
                 if response.status >= 400:
                     raise ValueError("Primary source unreachable")
+            checkpoint['completed'][name] = data
+            save()
             entry.setdefault("deepAnalysis", {}).update(data)
             entry["deepAnalysis"]["researchAsOf"] = today
             entry["deepAnalysis"]["primarySourceVerified"] = True
@@ -99,7 +124,9 @@ def main():
         sys.exit("FULL RESEARCH FAILED; NO FILE MODIFIED:\n" + "\n".join(failures))
     replacement = "const entries=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";"
     new_html = html[:anchor + match.start()] + replacement + html[anchor + match.end():]
-    HTML.write_text(new_html, encoding="utf-8")
+    tmp_html = HTML.with_suffix('.tmp')
+    tmp_html.write_text(new_html, encoding='utf-8')
+    tmp_html.replace(HTML)
     print(f"All {len(entries)} instruments researched; HTML updated atomically.")
 
 if __name__ == "__main__":
