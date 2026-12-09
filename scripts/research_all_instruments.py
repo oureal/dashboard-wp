@@ -32,7 +32,7 @@ def main():
     if CHECKPOINT.exists():
         old=json.loads(CHECKPOINT.read_text())
         if old.get("date")==today and old.get("provider")=="yfinance-v3": state=old
-    state["provider"]="yfinance-v2"
+    state["provider"]="yfinance-v3"
     if not any(e["name"]=="Markel Group" for e in entries):
         entries.append(dict(name="Markel Group",country="US",sector="Versicherungen / Beteiligungen",source="1",status="Watchlist",fit=3,quality=3,rankingScore=0,priority="Prüfen",rank=len(entries)+1,valuationType="EPS",baseGrowth=5,thesis="Spezialversicherung und Beteiligungen",risk="Schadeninflation und Kapitalmarktrisiko",instrumentId=None,assetKey=None))
     portfolio=json.loads((ROOT/"data/generated/dry-run-portfolio.json").read_text())
@@ -59,6 +59,23 @@ def main():
         if item["name"]=="Alphabet" and any(e["name"]=="Alphabet (Klasse C)" for e in entries): continue
         if not any(e["name"]==item["name"] for e in entries):
             entries.append(dict(name=item["name"],country=item.get("country",""),sector=item.get("sector",""),source="Watchlist",status="Watchlist",rank=len(entries)+1,thesis="Nicht neu recherchiert",risk="Nicht neu recherchiert",valuationType="EPS",baseGrowth=0))
+    champions=json.loads((ROOT/"data/market-data/watchlist-champions-641.json").read_text())
+    champion_symbols=json.loads('{"510440":"AOF.DE","547030":"EVD.DE","552484":"NFLX","567710":"ELG.DE","581005":"DB1.DE","645290":"NEM.DE","703712":"RWE.DE","716460":"SAP.DE","723610":"SIE.DE","778237":"SLHN.SW","813516":"NDAQ","840221":"HNR1.DE","840400":"ALV.DE","843002":"MUV2.DE","850103":"ABT","850598":"CAT","852654":"TXN","853292":"MC.PA","853656":"8031.T","853888":"OR.PA","854545":"ECL","854854":"TJX","855471":"8001.T","855950":"PH","856050":"SHW","856958":"MCD","857209":"TMO","858144":"UNP","858560":"LLY","859357":"GGG","860853":"WMT","861219":"ITW","863186":"AMD","864952":"SYK","865496":"PGR","865884":"KLAC","865985":"AAPL","866197":"DHR","866953":"HD","869761":"AJG","870503":"LISN.SW","870747":"MSFT","873369":"FICO","873567":"CDNS","880205":"CTAS","881531":"AZO","882749":"APH","883703":"SNPS","884113":"BSX","886423":"JBL","886670":"RMS.PA","887891":"FAST","888024":"ISRG","888210":"IDXX","888351":"COST","893579":"WM","898814":"EME","900512":"GAW.L","905650":"BCPC","906866":"AMZN","907784":"FIX","908668":"AME","909190":"YUM","909800":"TSM","910249":"CWST","910553":"MTD","912294":"PWR","915201":"RSG","915246":"MCO","918422":"NVDA","923655":"ODFL","928619":"LONN.SW","936853":"EW","A0MU9Q":"III.L","A14Y6F":"GOOGL","A40V33":"ANET","A1J4U4":"ASML.AS","A2DPZU":"AXON","A0YJQ2":"BRK-B","A40PW4":"BLK","A2JEXP":"BKNG","A2JG9Z":"AVGO","A0JM27":"CSU.TO","A2PZ2D":"HWM","A40L1V":"LRCX","A0JEJF":"LSEG.L","A0F602":"MA","A0MYNP":"MELI","A0DLC4":"MPWR","A0YHMA":"MSI","A0M63R":"MSCI","A0D9PT":"MTX.DE","A1CZ4H":"NEE","A1H5JY":"ORLY","A2AHZ7":"SPGI","A1JX4P":"NOW","A1T7LU":"TMUS","TLX100":"TLX.DE","A2P09K":"TT","A0NC7B":"V"}')
+    champion_aliases={"Advanced Micro Devices":"AMD","ASML Holding":"ASML","Nvidia":"NVIDIA","L´Oréal":"L’Oréal","O'Reilly Automotive":"O’Reilly Automotive","TSMC":"TSMC ADR"}
+    if len(champions["entries"])!=100 or len({x["wkn"] for x in champions["entries"]})!=100:
+        raise ValueError("Champions reference incomplete")
+    for item in champions["entries"]:
+        name=champion_aliases.get(item["name"],item["name"])
+        e=next((x for x in entries if x["name"]==name),None)
+        if e is None:
+            e=dict(name=name,country="",sector="",source="2",status="Watchlist",valuationType="EPS",baseGrowth=0,thesis="Champions-Referenz",risk="Unternehmensrisiken prüfen")
+            entries.append(e)
+        e["championWkn"]=item["wkn"]
+        e["championSourceAsOf"]=champions["asOf"]
+        e["watchlist2"]=True
+        SYMBOLS[name]=champion_symbols[item["wkn"]]
+    if len({e.get("championWkn") for e in entries if e.get("watchlist2")})!=100:
+        raise ValueError("Champions integration incomplete")
     for e in entries:
         name=e["name"]; symbol=SYMBOLS.get(name)
         if name=="Roche": symbol="ROG.SW"
