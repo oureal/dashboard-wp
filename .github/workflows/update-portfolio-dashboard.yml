@@ -46,7 +46,7 @@ jobs:
   update-portfolio:
     name: Validate, update and publish portfolio data
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -184,15 +184,32 @@ jobs:
       - name: Apply persistent light and dark dashboard themes
         run: python scripts/apply_dashboard_theme_v2.py
 
+      - name: Restore research checkpoint
+        uses: actions/cache/restore@v4
+        with:
+          path: data/generated/research-checkpoint.json
+          key: research-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            research-
+
       - name: Refresh full ranking fundamental research
+        timeout-minutes: 240
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           if [ -z "$OPENAI_API_KEY" ]; then
-            echo "::warning::Full research not performed: OPENAI_API_KEY is not configured."
+            echo "::error::Full research not performed: OPENAI_API_KEY is not configured."
+            exit 1
           else
             python scripts/research_all_instruments.py
           fi
+
+      - name: Save research checkpoint
+        if: ${{ always() }}
+        uses: actions/cache/save@v4
+        with:
+          path: data/generated/research-checkpoint.json
+          key: research-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Validate all eight dashboard pages
         run: python scripts/validate_dashboard_complete.py
@@ -307,3 +324,17 @@ jobs:
       - name: Deploy dashboard to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Verify published dashboard bytes
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent --show-error --location --max-time 60 "$PAGE_URL" -o /tmp/live-dashboard.html && cmp -s _site/index.html /tmp/live-dashboard.html; then
+              echo "Published dashboard matches validated artifact."
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::Live dashboard does not match validated artifact."
+          exit 1
