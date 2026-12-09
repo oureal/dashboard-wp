@@ -1,133 +1,83 @@
 #!/usr/bin/env python3
-"""Daily all-or-nothing fundamental research; requires OPENAI_API_KEY.
-No partial HTML writes. Every instrument must have fresh sourced research.
-"""
+"""Free-source ranking refresh. Missing data is explicitly reported, never fabricated."""
 import datetime as dt
-import hashlib
 import json
-import os
+import math
 import re
-import sys
 import time
-import urllib.request
 from pathlib import Path
+import yfinance as yf
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "index.html"
-START = "<!-- investment-ranking-v2:start -->"
-MODEL = os.environ.get("RESEARCH_MODEL", "gpt-4.1")
-API_KEY = os.environ.get("OPENAI_API_KEY")
-CHECKPOINT = ROOT / 'data/generated/research-checkpoint.json'
-REQUIRED = ("businessDrivers", "monitoring", "portfolioOverlap", "bear", "base",
-            "bull", "filing", "filingSource", "fundamentalConclusion",
-            "valuationModel", "analystDisagreement", "analystContext")
-
-def request_research(name, sector, country, today):
-    prompt = (
-        "Conduct rigorous, current fundamental investment research as of " + today +
-        " for " + name + " (" + sector + ", " + country + "). Horizon 2033-12-31. "
-        "Use web search for the most recent issuer filings and credible public analyst research. "
-        "Do not invent analyst identities, targets, figures, sources, or opinions. "
-        "Explain revenue, profit, cash flow, debt, valuation (with dated share price and valuation multiples), "
-        "competitive advantage, risks, portfolio overlap, and bear/base/bull 2033 assumptions. "
-        "Provide named analysts and their disagreements only when directly sourced; otherwise "
-        "explicitly state that individual research is unavailable. "
-        "Return ONLY a JSON object with nonempty string keys: " + ", ".join(REQUIRED) +
-        ". filingSource must be an HTTPS URL for the actual primary issuer filing, "
-        "and analystContext must contain citations/URLs. valuationModel must include numeric "
-        "assumptions and explain limitations. Use concrete dated data, not generic boilerplate. "
-        "For ETFs, use issuer factsheet and underlying holdings instead of corporate filings."
-    )
-    payload = json.dumps({
-        "model": MODEL,
-        "tools": [{"type": "web_search_preview"}],
-        "input": prompt,
-        "max_output_tokens": 4200,
-    }).encode()
-    req = urllib.request.Request(
-        "https://api.openai.com/v1/responses", data=payload,
-        headers={"Authorization": "Bearer " + API_KEY,
-                 "Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=180) as response:
-        result = json.load(response)
-    parts = []
-    for item in result.get("output", []):
-        if item.get("type") == "message":
-            for segment in item.get("content", []):
-                if segment.get("type") == "output_text":
-                    parts.append(segment.get("text", ""))
-    raw = "\n".join(parts).strip()
-    if raw.startswith("```"):
-        raw = re.sub(r"^\x60{3}(?:json)?\s*|\s*\x60{3}$", "", raw)
-    return json.loads(raw)
-
+CHECKPOINT = ROOT / "data/generated/research-checkpoint.json"
+SYMBOLS = {"Ecolab":"ECL","L’Oréal":"OR.PA","Linde":"LIN","O’Reilly Automotive":"ORLY","Danaher":"DHR","iShares Edge MSCI World Value Factor UCITS ETF":"IS3S.DE","Roche":"ROG.SW","Sanofi":"SAN.PA","Intuitive Surgical":"ISRG","iShares Core MSCI World UCITS ETF":"EUNL.DE","Ametek":"AME","Constellation Software":"CSU.TO","Eli Lilly":"LLY","Henkel Vz.":"HEN3.DE","iShares STOXX Europe 600 UCITS ETF":"EXIE.DE","MTU Aero Engines":"MTX.DE","TotalEnergies":"TTE.PA","Xetra-Gold":"4GLD.DE","ASML":"ASML.AS","Microsoft":"MSFT","TSMC ADR":"TSM","Allianz":"ALV.DE","Alphabet (Klasse C)":"GOOG","Amazon":"AMZN","BlackRock":"BLK","Caterpillar":"CAT","Hannover Rück":"HNR1.DE","Quanta Services":"PWR","Schneider Electric":"SU.PA","Siemens":"SIE.DE","Siemens Healthineers":"SHL.DE","Texas Instruments":"TXN","Thales":"HO.PA","3M":"MMM","Drägerwerk Vz.":"DRW3.DE","EQT AB":"EQT.ST","HSBC":"HSBA.L","Imperial Brands":"IMB.L","INDUS Holding":"INH.DE","Siemens Energy":"ENR.DE","Apple":"AAPL","NVIDIA":"NVDA","AMD":"AMD","BAE Systems":"BA.L","Broadcom":"AVGO","3i Group":"III.L","Friedrich Vorwerk":"VH2.DE","Marvell Technology":"MRVL","Micron Technology":"MU","Rheinmetall":"RHM.DE","Berkshire Hathaway B":"BRK-B","thyssenkrupp":"TKA.DE","WisdomTree Physical Bitcoin":"WBIT.DE","iShares Dow Jones Global Titans 50 UCITS ETF":"EXI2.DE","Markel Group":"MKL","VanEck World Equal Weight Screened UCITS ETF":"TSWE.AS"}
+FIELDS = {"totalRevenue":"Umsatz","revenueGrowth":"Umsatzwachstum","profitMargins":"Nettomarge","freeCashflow":"Free Cashflow","totalDebt":"Schulden","totalCash":"Liquidität","trailingPE":"KGV","forwardPE":"Forward-KGV","returnOnEquity":"Eigenkapitalrendite","priceToBook":"KBV","earningsGrowth":"Gewinnwachstum","totalAssets":"Fondsvermögen","annualReportExpenseRatio":"Kostenquote"}
+def number(v):
+    return v if isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) else None
+def save(p, data):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    t=p.with_suffix(".tmp")
+    t.write_text(json.dumps(data,ensure_ascii=False,allow_nan=False),encoding="utf-8")
+    t.replace(p)
 def main():
-    if not API_KEY:
-        sys.exit("Full research unavailable: configure OPENAI_API_KEY in repository Actions secrets.")
-    html = HTML.read_text(encoding="utf-8")
-    anchor = html.index(START)
-    match = re.search(r"const entries=(\[.*?\]);", html[anchor:], re.S)
-    if not match:
-        sys.exit("Cannot find ranking entries")
-    entries = json.loads(match.group(1))
-    if not entries or len({entry["name"] for entry in entries}) != len(entries):
-        sys.exit("Empty ranking or duplicate instrument names")
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
-    failures = []
-    identity = hashlib.sha256(json.dumps([(e['name'], e.get('sector'), e.get('country')) for e in entries], ensure_ascii=False).encode()).hexdigest()
-    checkpoint = {'date': today, 'identity': identity, 'model': MODEL, 'completed': {}}
+    html=HTML.read_text(encoding="utf-8")
+    anchor=html.index("<!-- investment-ranking-v2:start -->")
+    m=re.search(r"const entries=(\[.*?\]);",html[anchor:],re.S)
+    entries=json.loads(m.group(1))
+    today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+    state={"date":today,"completed":{}}
     if CHECKPOINT.exists():
-        previous = json.loads(CHECKPOINT.read_text(encoding='utf-8'))
-        if all(previous.get(k) == checkpoint[k] for k in ('date', 'identity', 'model')):
-            checkpoint = previous
-    def save():
-        CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
-        tmp = CHECKPOINT.with_suffix('.tmp')
-        tmp.write_text(json.dumps(checkpoint, ensure_ascii=False), encoding='utf-8')
-        tmp.replace(CHECKPOINT)
-    save()
-    for entry in entries:
-        name = entry["name"]
-        try:
-            data = checkpoint['completed'].get(name)
-            if data is None:
-                for attempt in range(3):
-                    try:
-                        data = request_research(name, entry.get('sector', ''), entry.get('country', ''), today)
-                        break
-                    except Exception:
-                        if attempt == 2:
-                            raise
-                        time.sleep(10 * (2 ** attempt))
-            missing = [k for k in REQUIRED if not isinstance(data.get(k), str) or len(data[k].strip()) < (12 if k == "filingSource" else 40)]
-            if missing:
-                raise ValueError("Insufficient research fields: " + ", ".join(missing))
-            if not data["filingSource"].startswith("https://"):
-                raise ValueError("Missing HTTPS issuer primary source")
-            # Check that cited primary source resolves. Do not confuse reachability with truth verification.
-            req = urllib.request.Request(data["filingSource"], headers={"User-Agent": "PortfolioResearch/1.0"})
-            with urllib.request.urlopen(req, timeout=30) as response:
-                if response.status >= 400:
-                    raise ValueError("Primary source unreachable")
-            checkpoint['completed'][name] = data
-            save()
-            entry.setdefault("deepAnalysis", {}).update(data)
-            entry["deepAnalysis"]["researchAsOf"] = today
-            entry["deepAnalysis"]["primarySourceVerified"] = True
-            entry["deepAnalysis"]["quality"] = "Automatisch recherchiert; Primärquellen-URL erreichbar; inhaltliche Zahlenprüfung durch Menschen nicht bestätigt."
-            print("Research completed:", name, flush=True)
-        except Exception as exc:
-            failures.append(f"{name}: {type(exc).__name__}: {exc}")
-            print("Research failed:", failures[-1], file=sys.stderr, flush=True)
-        time.sleep(1)
-    if failures:
-        sys.exit("FULL RESEARCH FAILED; NO FILE MODIFIED:\n" + "\n".join(failures))
-    replacement = "const entries=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";"
-    new_html = html[:anchor + match.start()] + replacement + html[anchor + match.end():]
-    tmp_html = HTML.with_suffix('.tmp')
-    tmp_html.write_text(new_html, encoding='utf-8')
-    tmp_html.replace(HTML)
-    print(f"All {len(entries)} instruments researched; HTML updated atomically.")
-
-if __name__ == "__main__":
-    main()
+        old=json.loads(CHECKPOINT.read_text())
+        if old.get("date")==today and old.get("provider")=="yfinance-v1": state=old
+    state["provider"]="yfinance-v1"
+    if not any(e["name"]=="Markel Group" for e in entries):
+        entries.append(dict(name="Markel Group",country="US",sector="Versicherungen / Beteiligungen",source="1",status="Watchlist",fit=3,quality=3,rankingScore=0,priority="Prüfen",rank=len(entries)+1,valuationType="EPS",baseGrowth=5,thesis="Spezialversicherung und Beteiligungen",risk="Schadeninflation und Kapitalmarktrisiko",instrumentId=None,assetKey=None))
+    for e in entries:
+        name=e["name"]; symbol=SYMBOLS.get(name)
+        info=state["completed"].get(name)
+        if info is None and symbol:
+            for attempt in range(3):
+                try:
+                    raw=yf.Ticker(symbol).get_info()
+                    if not raw.get("symbol") or raw["symbol"].upper()!=symbol.upper(): raise ValueError("Symbol nicht bestätigt")
+                    keys=set(FIELDS)|{"currentPrice","regularMarketPrice","currency","financialCurrency","numberOfAnalystOpinions","targetMeanPrice","recommendationKey","quoteType","trailingEps","regularMarketTime"}
+                    info={k:v for k,v in raw.items() if k in keys and (isinstance(v,str) or number(v) is not None)}
+                    if not (number(info.get("currentPrice")) or number(info.get("regularMarketPrice"))): raise ValueError("Kein Kurs")
+                    state["completed"][name]=info; save(CHECKPOINT,state); break
+                except Exception as exc:
+                    print(name,attempt+1,type(exc).__name__,flush=True)
+                    time.sleep(2**attempt)
+        info=info or {}
+        price=number(info.get("currentPrice")) or number(info.get("regularMarketPrice"))
+        target=number(info.get("targetMeanPrice")); count=number(info.get("numberOfAnalystOpinions"))
+        url="https://finance.yahoo.com/quote/"+symbol+"/" if symbol else ""
+        if price and info.get("currency"):
+            stamp=number(info.get("regularMarketTime"))
+            e["quote"]={"price":price,"currency":info["currency"],"date":dt.datetime.fromtimestamp(stamp,dt.timezone.utc).isoformat() if stamp else "Kurszeit unbekannt","source":url}
+        e.update(analystCount=count,analystTarget=target,analystRating=info.get("recommendationKey") or "Nicht verfügbar",analystCurrency=info.get("currency"),analystUpside=round((target/price-1)*100,2) if target and price else None,analystSource=url,analystAsOf=today if count and target else None,analystEvidence="Yahoo Finance; Abrufdatum, kein garantierter Konsensstichtag")
+        a=e.setdefault("deepAnalysis",{})
+        metrics={k:number(info.get(k)) for k in FIELDS if number(info.get(k)) is not None}
+        a["automaticMetrics"]=metrics
+        a["automaticSource"]=url
+        a["automaticAsOf"]=today
+        a["automaticStatus"]="Daten erhoben" if metrics else "Keine Fundamentaldaten verfügbar"
+        a["fundamentalConclusion"]="; ".join(FIELDS[k]+": "+str(v) for k,v in metrics.items()) or "Keine aktuellen Kennzahlen verfügbar."
+        a["analystContext"]="Öffentlicher aggregierter Konsens; individuelle Analystenberichte nicht erhoben."
+        eps=number(info.get("trailingEps")); pe=number(info.get("trailingPE"))
+        if eps and eps>0 and pe and pe>0:
+            years=(dt.date(2033,12,31)-dt.date.fromisoformat(today)).days/365.25
+            for key,growth,multiple in [("bear",0,min(pe,15)),("base",.05,min(pe,25)),("bull",.10,min(pe,35))]:
+                a[key]=f"Modellannahme: {growth:.0%} Gewinnwachstum p.a., KGV {multiple:.1f}, Endkurs {eps*(1+growth)**years*multiple:.2f} {info.get('currency','')}; keine Prognose."
+            a["valuationModel"]="Historisches EPS, illustrative Wachstums- und KGV-Szenarien bis 2033-12-31"
+        print(name,a["automaticStatus"],flush=True)
+    for e in entries:
+        e["rankingScore"]=float(e.get("fit") or 0)+float(e.get("quality") or 0)+max(-3,min(3,(e.get("analystUpside") or 0)/10))
+    entries.sort(key=lambda e:e["rankingScore"],reverse=True)
+    for i,e in enumerate(entries,1): e["rank"]=i
+    replacement="const entries="+json.dumps(entries,ensure_ascii=False,allow_nan=False,separators=(",",":"))+";"
+    tmp=HTML.with_suffix(".tmp")
+    tmp.write_text(html[:anchor+m.start()]+replacement+html[anchor+m.end():],encoding="utf-8")
+    tmp.replace(HTML)
+    save(ROOT/"data/generated/free-research-status.json",{"date":today,"total":len(entries),"retrieved":len(state["completed"]),"missing":[e["name"] for e in entries if e["name"] not in state["completed"]]})
+if __name__=="__main__": main()
