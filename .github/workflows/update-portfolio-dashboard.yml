@@ -188,28 +188,20 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: data/generated/research-checkpoint.json
-          key: research-${{ github.run_id }}-${{ github.run_attempt }}
+          key: free-research-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            research-
+            free-research-
 
       - name: Refresh full ranking fundamental research
         timeout-minutes: 240
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: |
-          if [ -z "$OPENAI_API_KEY" ]; then
-            echo "::error::Full research not performed: OPENAI_API_KEY is not configured."
-            exit 1
-          else
-            python scripts/research_all_instruments.py
-          fi
+        run: python scripts/research_all_instruments.py
 
       - name: Save research checkpoint
         if: ${{ always() }}
         uses: actions/cache/save@v4
         with:
           path: data/generated/research-checkpoint.json
-          key: research-${{ github.run_id }}-${{ github.run_attempt }}
+          key: free-research-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Validate all eight dashboard pages
         run: python scripts/validate_dashboard_complete.py
