@@ -29,8 +29,8 @@ def main():
     state={"date":today,"completed":{}}
     if CHECKPOINT.exists():
         old=json.loads(CHECKPOINT.read_text())
-        if old.get("date")==today and old.get("provider")=="yfinance-v1": state=old
-    state["provider"]="yfinance-v1"
+        if old.get("date")==today and old.get("provider")=="yfinance-v2": state=old
+    state["provider"]="yfinance-v2"
     if not any(e["name"]=="Markel Group" for e in entries):
         entries.append(dict(name="Markel Group",country="US",sector="Versicherungen / Beteiligungen",source="1",status="Watchlist",fit=3,quality=3,rankingScore=0,priority="Prüfen",rank=len(entries)+1,valuationType="EPS",baseGrowth=5,thesis="Spezialversicherung und Beteiligungen",risk="Schadeninflation und Kapitalmarktrisiko",instrumentId=None,assetKey=None))
     for e in entries:
@@ -41,7 +41,7 @@ def main():
                 try:
                     raw=yf.Ticker(symbol).get_info()
                     if not raw.get("symbol") or raw["symbol"].upper()!=symbol.upper(): raise ValueError("Symbol nicht bestätigt")
-                    keys=set(FIELDS)|{"currentPrice","regularMarketPrice","currency","financialCurrency","numberOfAnalystOpinions","targetMeanPrice","recommendationKey","quoteType","trailingEps","regularMarketTime"}
+                    keys=set(FIELDS)|{"currentPrice","regularMarketPrice","currency","financialCurrency","numberOfAnalystOpinions","targetMeanPrice","recommendationKey","quoteType","trailingEps","regularMarketTime","sector","industry","longName","shortName"}
                     info={k:v for k,v in raw.items() if k in keys and (isinstance(v,str) or number(v) is not None)}
                     if not (number(info.get("currentPrice")) or number(info.get("regularMarketPrice"))): raise ValueError("Kein Kurs")
                     state["completed"][name]=info; save(CHECKPOINT,state); break
@@ -71,9 +71,49 @@ def main():
                 a[key]=f"Modellannahme: {growth:.0%} Gewinnwachstum p.a., KGV {multiple:.1f}, Endkurs {eps*(1+growth)**years*multiple:.2f} {info.get('currency','')}; keine Prognose."
             a["valuationModel"]="Historisches EPS, illustrative Wachstums- und KGV-Szenarien bis 2033-12-31"
         print(name,a["automaticStatus"],flush=True)
+    portfolio=json.loads((ROOT/"data/generated/dry-run-portfolio.json").read_text())
+    total=float(portfolio["total"])
+    if total<=0: raise ValueError("Invalid portfolio total")
+    def norm(s):
+        return re.sub(r"[^a-z0-9]","",s.lower().replace("’","").replace("é","e"))
+    aliases={"Berkshire Hathaway B":"Berkshire Hathaway","Alphabet (Klasse C)":"Alphabet","TSMC ADR":"Taiwan Semiconductor Manufacturing","Markel Group":"Markel Group Inc","Henkel Vz.":"Henkel","Drägerwerk Vz.":"Drägerwerk"}
+    sector_alias={"Technology":"Information Technology","Financial Services":"Financials","Healthcare":"Health Care","Consumer Cyclical":"Consumer Discretionary","Consumer Defensive":"Consumer Staples","Basic Materials":"Materials","Communication Services":"Communication Services","Industrials":"Industrials","Energy":"Energy","Utilities":"Utilities","Real Estate":"Real Estate"}
+    sectors={norm(x["name"]):float(x["value"])/total for x in portfolio["sectors"]}
     for e in entries:
-        e["rankingScore"]=float(e.get("fit") or 0)+float(e.get("quality") or 0)+max(-3,min(3,(e.get("analystUpside") or 0)/10))
-    entries.sort(key=lambda e:e["rankingScore"],reverse=True)
+        name=e["name"]; info=state["completed"].get(name,{})
+        a=e.setdefault("deepAnalysis",{})
+        key=norm(aliases.get(name,name))
+        matches=[c for c in portfolio["companies"] if norm(c["name"])==key or (len(key)>=5 and norm(c["name"]).startswith(key))]
+        exposure=sum(float(c["total"]) for c in matches)/total
+        sector=sector_alias.get(info.get("sector"),info.get("sector"))
+        sector_weight=sectors.get(norm(sector or ""))
+        kind=info.get("quoteType")
+        if kind=="EQUITY" and sector_weight is not None:
+            fit=5 if sector_weight<.08 else 4 if sector_weight<.15 else 3 if sector_weight<.25 else 2
+            fit=max(1,fit-(2 if exposure>=.08 else 1 if exposure>=.03 else 0))
+            fit_note=f"Sektoranteil {sector_weight:.1%}; identifizierte direkte und indirekte Unternehmensposition {exposure:.1%}."
+        else:
+            fit=None
+            fit_note="Nicht vollständig berechenbar: Sektorzuordnung oder produktspezifische Look-through-Daten fehlen."
+        checks=[]
+        for field,threshold in [("profitMargins",.10),("returnOnEquity",.12),("revenueGrowth",.03),("earningsGrowth",.03),("freeCashflow",0)]:
+            v=number(info.get(field))
+            if v is not None: checks.append(v>threshold)
+        quality=round(1+4*sum(checks)/len(checks)) if kind=="EQUITY" and len(checks)>=3 else None
+        e["fit"]=fit
+        e["quality"]=quality
+        upside=number(e.get("analystUpside"))
+        pe=number(info.get("forwardPE"))
+        valuation=0 if pe is None or pe<=0 else 2 if pe<=15 else 1 if pe<=25 else -1 if pe>40 else 0
+        score=fit+quality+valuation+max(-3,min(3,upside/10)) if fit is not None and quality is not None and upside is not None else None
+        e["rankingScore"]=score
+        e["priority"]="Nicht vollständig bewertbar" if score is None else "A · zuerst prüfen" if score>=10 else "B · beobachten" if score>=7 else "C · nachrangig"
+        e["reviewAsOf"]=today
+        a["portfolioOverlap"]=fit_note
+        a["automaticQualityMethod"]=f"{len(checks)} verfügbare Kennzahlen; {sum(checks)} über Modellschwelle. Sektorübergreifendes vereinfachtes Modell."
+        a["automaticRankingMethod"]="Fit + Qualität + Forward-KGV-Komponente + begrenztes Analystenpotenzial; fehlende Pflichtdaten führen zu keiner Bewertung."
+
+    entries.sort(key=lambda e:(e["rankingScore"] is not None,e["rankingScore"] or 0),reverse=True)
     for i,e in enumerate(entries,1): e["rank"]=i
     replacement="const entries="+json.dumps(entries,ensure_ascii=False,allow_nan=False,separators=(",",":"))+";"
     tmp=HTML.with_suffix(".tmp")
