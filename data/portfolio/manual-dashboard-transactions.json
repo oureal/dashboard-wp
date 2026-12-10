@@ -3,6 +3,20 @@
     {
       "date": "2026-12-10",
       "type": "Kauf",
+      "name": "Schneider Electric SE",
+      "quantity": 1,
+      "price": 228.7,
+      "price_currency": "EUR",
+      "fees_eur": 5.51,
+      "amount_eur": -234.21,
+      "wkn": "860180",
+      "isin": "FR0000121972",
+      "source": "Gettex, Order 8262951",
+      "depot": "depot2"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "Kauf",
       "name": "Siemens Energy AG",
       "quantity": 2,
       "price": 125.64,
