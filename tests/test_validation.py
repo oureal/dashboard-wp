@@ -96,7 +96,7 @@ def test_confirmed_quantities_and_identifiers_are_complete():
         assert instruments[instrument_id]["exchange"]
         assert instruments[instrument_id]["price_source"] == "yfinance"
     assert holdings["allianz"]["quantity"] == "5"
-    assert holdings["siemens-energy"]["quantity"] == "7"
+    assert holdings["siemens-energy"]["quantity"] == "9"
     assert holdings["intuitive-surgical"]["quantity"] == "2"
     assert "boerse-de-technologiefonds" not in holdings
     assert instruments["boerse-de-technologiefonds"]["isin"] == "LU2479335734"
