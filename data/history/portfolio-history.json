@@ -3051,11 +3051,11 @@
     },
     {
       "date": "10.12.2026",
-      "value": 118519.762366,
+      "value": 118691.665733,
       "validated": true,
       "net_contributions": 89569.67,
-      "gain": 28950.09,
-      "simple_return": 0.32321309
+      "gain": 29122.0,
+      "simple_return": 0.32513238
     }
   ]
 }
