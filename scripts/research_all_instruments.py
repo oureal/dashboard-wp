@@ -42,12 +42,53 @@ def check_primary_source_link(analysis, today):
     analysis["primarySourceCheckAsOf"] = today
     analysis["primarySourceCheckNote"] = "Erreichbarkeit ist keine inhaltliche Prüfung; der Prüfstatus des Inhalts bleibt unverändert."
 
+WISDOMTREE_ID = "wisdomtree-physical-bitcoin"
+WISDOMTREE_ISIN = "GB00BJYDH287"
+WISDOMTREE_SYMBOL = "WBIT.DE"
+WISDOMTREE_QUOTE_MAX_AGE = dt.timedelta(days=4)  # Allow a regular weekend, not an old fallback.
+
+
+def wisdomtree_current_quote(entry, info, symbol, mapping, now):
+    """Only show a timestamped EUR trade from the mapped Xetra listing."""
+    listing = mapping.get("officially_verified_mapping") or {}
+    if (
+        entry.get("isin") != WISDOMTREE_ISIN
+        or symbol != WISDOMTREE_SYMBOL
+        or listing.get("isin") != WISDOMTREE_ISIN
+        or listing.get("yahoo_symbol") != symbol
+        or listing.get("trading_currency") != "EUR"
+        or str(info.get("symbol", "")).upper() != symbol
+        or str(info.get("exchange", "")).upper() != "GER"
+        or info.get("currency") != "EUR"
+        or info.get("isin") not in (None, WISDOMTREE_ISIN)
+    ):
+        return None
+    provider_name = f"{info.get('longName', '')} {info.get('shortName', '')}".casefold()
+    if not all(token in provider_name for token in ("wisdomtree", "physical", "bitcoin")):
+        return None
+    price = number(info.get("regularMarketPrice"))
+    stamp = number(info.get("regularMarketTime"))
+    if price is None or price <= 0 or stamp is None:
+        return None
+    try:
+        traded_at = dt.datetime.fromtimestamp(stamp, dt.timezone.utc)
+    except (OverflowError, OSError, ValueError):
+        return None
+    if not dt.timedelta(0) <= now - traded_at <= WISDOMTREE_QUOTE_MAX_AGE:
+        return None
+    return {
+        "price": price, "currency": "EUR", "date": traded_at.isoformat(),
+        "source": f"https://finance.yahoo.com/quote/{symbol}/", "venue": "Xetra",
+    }
+
+
 def main():
     html=HTML.read_text(encoding="utf-8")
     anchor=html.index("<!-- investment-ranking-v2:start -->")
     m=re.search(r"const entries=(\[.*?\]);",html[anchor:],re.S)
     entries=json.loads(m.group(1))
-    today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+    now=dt.datetime.now(dt.timezone.utc)
+    today=now.date().isoformat()
     state={"date":today,"completed":{}}
     if CHECKPOINT.exists():
         old=json.loads(CHECKPOINT.read_text())
@@ -122,7 +163,7 @@ def main():
                 try:
                     raw=yf.Ticker(symbol).get_info()
                     if not raw.get("symbol") or raw["symbol"].upper()!=symbol.upper(): raise ValueError("Symbol nicht bestätigt")
-                    keys=set(FIELDS)|{"currentPrice","regularMarketPrice","currency","financialCurrency","numberOfAnalystOpinions","targetMeanPrice","recommendationKey","quoteType","trailingEps","regularMarketTime","sector","industry","longName","shortName","beta3Year","yield","threeYearAverageReturn","fiveYearAverageReturn","morningStarRiskRating","morningStarOverallRating","fundFamily","category"}
+                    keys=set(FIELDS)|{"symbol","exchange","isin","currentPrice","regularMarketPrice","currency","financialCurrency","numberOfAnalystOpinions","targetMeanPrice","recommendationKey","quoteType","trailingEps","regularMarketTime","sector","industry","longName","shortName","beta3Year","yield","threeYearAverageReturn","fiveYearAverageReturn","morningStarRiskRating","morningStarOverallRating","fundFamily","category"}
                     info={k:v for k,v in raw.items() if k in keys and (isinstance(v,str) or number(v) is not None)}
                     if not (number(info.get("currentPrice")) or number(info.get("regularMarketPrice"))): raise ValueError("Kein Kurs")
                     state["completed"][name]=info; save(CHECKPOINT,state); break
@@ -133,7 +174,13 @@ def main():
         price=number(info.get("currentPrice")) or number(info.get("regularMarketPrice"))
         target=number(info.get("targetMeanPrice")); count=number(info.get("numberOfAnalystOpinions"))
         url="https://finance.yahoo.com/quote/"+symbol+"/" if symbol else ""
-        if price and info.get("currency"):
+        if e.get("instrumentId") == WISDOMTREE_ID:
+            quote = wisdomtree_current_quote(e, info, symbol, mappings.get(WISDOMTREE_ID, {}), now)
+            if quote is None:
+                e.pop("quote", None)
+            else:
+                e["quote"] = quote
+        elif price and info.get("currency"):
             stamp=number(info.get("regularMarketTime"))
             e["quote"]={"price":price,"currency":info["currency"],"date":dt.datetime.fromtimestamp(stamp,dt.timezone.utc).isoformat() if stamp else "Kurszeit unbekannt","source":url}
         e.update(analystCount=count,analystTarget=target,analystRating=info.get("recommendationKey") or "Nicht verfügbar",analystCurrency=info.get("currency"),analystUpside=round((target/price-1)*100,2) if target and price else None,analystSource=url,analystAsOf=today if count and target else None,analystEvidence="Yahoo Finance; Abrufdatum, kein garantierter Konsensstichtag")
