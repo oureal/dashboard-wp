@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Free-source ranking refresh. Missing data is explicitly reported, never fabricated."""
 import datetime as dt
+from http.client import HTTPException
 import json
 import math
 import re
@@ -28,12 +29,14 @@ def check_primary_source_link(analysis, today):
     reachable = None
     if isinstance(filing, str):
         try:
-            if urllib.parse.urlparse(filing).scheme == "https":
-                reachable = False
+            parsed = urllib.parse.urlsplit(filing)
+            if parsed.scheme == "https":
+                if not parsed.hostname or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in filing):
+                    raise ValueError("Invalid source URL")
                 request = urllib.request.Request(filing, headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(request, timeout=8) as response:
                     reachable = 200 <= response.status < 300
-        except (OSError, ValueError):
+        except (OSError, ValueError, HTTPException):
             reachable = False
     analysis["primarySourceReachable"] = reachable
     analysis["primarySourceCheckAsOf"] = today
