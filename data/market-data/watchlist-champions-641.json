@@ -1,406 +1,1328 @@
 {
-  "source": "boerse.de Aktienbrief 641, Seiten 8–9",
-  "asOf": "2026-09-25",
+  "source": "boerse.de Aktienbrief 646, Seiten 8–9",
+  "asOf": "2026-12-04",
   "entries": [
     {
       "name": "3i Group",
-      "wkn": "A0MU9Q"
+      "wkn": "A0MU9Q",
+      "geoPAK10": 14,
+      "profitConsistency": 88,
+      "lossRatio": 2.96,
+      "dividendYield": 3.07,
+      "priceEUR": 32.97,
+      "gd200EUR": 30.41,
+      "trend": "Kaufsignal",
+      "trendSince": "24.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Abbott Laboratories",
-      "wkn": "850103"
+      "wkn": "850103",
+      "geoPAK10": 9,
+      "profitConsistency": 79,
+      "lossRatio": 2.16,
+      "dividendYield": 2.47,
+      "priceEUR": 94.02,
+      "gd200EUR": 87.94,
+      "trend": "Aufwärtstrend",
+      "trendSince": "12.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Advanced Micro Devices",
-      "wkn": "863186"
+      "wkn": "863186",
+      "geoPAK10": 43,
+      "profitConsistency": 90,
+      "lossRatio": 4.45,
+      "dividendYield": 0,
+      "priceEUR": 417,
+      "gd200EUR": 391.21,
+      "trend": "Kaufsignal",
+      "trendSince": "27.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Allianz",
-      "wkn": "840400"
+      "wkn": "840400",
+      "geoPAK10": 10,
+      "profitConsistency": 85,
+      "lossRatio": 1.84,
+      "dividendYield": 3.67,
+      "priceEUR": 466.5,
+      "gd200EUR": 411.88,
+      "trend": "Aufwärtstrend",
+      "trendSince": "04.06.2026",
+      "comment": "Halten"
     },
     {
       "name": "Alphabet",
-      "wkn": "A14Y6F"
+      "wkn": "A14Y6F",
+      "geoPAK10": 21,
+      "profitConsistency": 94,
+      "lossRatio": 2.39,
+      "dividendYield": 0.31,
+      "priceEUR": 263.5,
+      "gd200EUR": 293.47,
+      "trend": "Abwärtstrend",
+      "trendSince": "22.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Amazon",
-      "wkn": "906866"
+      "wkn": "906866",
+      "geoPAK10": 19,
+      "profitConsistency": 89,
+      "lossRatio": 2.66,
+      "dividendYield": 0,
+      "priceEUR": 233.2,
+      "gd200EUR": 216.97,
+      "trend": "Aufwärtstrend",
+      "trendSince": "30.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Ametek",
-      "wkn": "908668"
+      "wkn": "908668",
+      "geoPAK10": 15,
+      "profitConsistency": 95,
+      "lossRatio": 1.78,
+      "dividendYield": 0.56,
+      "priceEUR": 222.9,
+      "gd200EUR": 205.27,
+      "trend": "Kaufsignal",
+      "trendSince": "23.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Amphenol",
-      "wkn": "882749"
+      "wkn": "882749",
+      "geoPAK10": 24,
+      "profitConsistency": 96,
+      "lossRatio": 1.86,
+      "dividendYield": 0.75,
+      "priceEUR": 73.54,
+      "gd200EUR": 66.39,
+      "trend": "Kaufsignal",
+      "trendSince": "26.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Apple",
-      "wkn": "865985"
+      "wkn": "865985",
+      "geoPAK10": 26,
+      "profitConsistency": 95,
+      "lossRatio": 2.15,
+      "dividendYield": 0.31,
+      "priceEUR": 318.3,
+      "gd200EUR": 269.51,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.09.2025",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Arista Networks",
-      "wkn": "A40V33"
+      "wkn": "A40V33",
+      "geoPAK10": 36,
+      "profitConsistency": 92,
+      "lossRatio": 3.29,
+      "dividendYield": 0,
+      "priceEUR": 178.6,
+      "gd200EUR": 149.92,
+      "trend": "Kaufsignal",
+      "trendSince": "26.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Arthur J. Gallagher",
-      "wkn": "869761"
+      "wkn": "869761",
+      "geoPAK10": 18,
+      "profitConsistency": 92,
+      "lossRatio": 2.28,
+      "dividendYield": 0.96,
+      "priceEUR": 269.6,
+      "gd200EUR": 205.84,
+      "trend": "Aufwärtstrend",
+      "trendSince": "01.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "ASML Holding",
-      "wkn": "A1J4U4"
+      "wkn": "A1J4U4",
+      "geoPAK10": 26,
+      "profitConsistency": 91,
+      "lossRatio": 3.23,
+      "dividendYield": 0.61,
+      "priceEUR": 1232.6,
+      "gd200EUR": 1399.03,
+      "trend": "Abwärtstrend",
+      "trendSince": "02.11.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Atoss Software",
-      "wkn": "510440"
+      "wkn": "510440",
+      "geoPAK10": 17,
+      "profitConsistency": 85,
+      "lossRatio": 3.48,
+      "dividendYield": 2.78,
+      "priceEUR": 82,
+      "gd200EUR": 82.64,
+      "trend": "Stop-Buy",
+      "trendSince": "30.11.2026",
+      "comment": "Kurs: 83,00"
     },
     {
       "name": "AutoZone",
-      "wkn": "881531"
+      "wkn": "881531",
+      "geoPAK10": 18,
+      "profitConsistency": 91,
+      "lossRatio": 2.26,
+      "dividendYield": 0,
+      "priceEUR": 2906,
+      "gd200EUR": 2779.7,
+      "trend": "Aufwärtstrend",
+      "trendSince": "29.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Axon Enterprise",
-      "wkn": "A2DPZU"
-    },
-    {
-      "name": "Balchem",
-      "wkn": "905650"
+      "wkn": "A2DPZU",
+      "geoPAK10": 32,
+      "profitConsistency": 92,
+      "lossRatio": 4.27,
+      "dividendYield": 0,
+      "priceEUR": 340.8,
+      "gd200EUR": 398.64,
+      "trend": "Abwärtstrend",
+      "trendSince": "08.09.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Berkshire Hathaway B",
-      "wkn": "A0YJQ2"
+      "wkn": "A0YJQ2",
+      "geoPAK10": 13,
+      "profitConsistency": 92,
+      "lossRatio": 1.46,
+      "dividendYield": 0,
+      "priceEUR": 534.5,
+      "gd200EUR": 442.56,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.06.2026",
+      "comment": "Halten"
     },
     {
       "name": "BlackRock",
-      "wkn": "A40PW4"
+      "wkn": "A40PW4",
+      "geoPAK10": 11,
+      "profitConsistency": 88,
+      "lossRatio": 2.37,
+      "dividendYield": 2,
+      "priceEUR": 1054.5,
+      "gd200EUR": 935.79,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.07.2026",
+      "comment": "Halten"
     },
     {
       "name": "Booking Holdings",
-      "wkn": "A2JEXP"
-    },
-    {
-      "name": "Boston Scientific",
-      "wkn": "884113"
+      "wkn": "A2JEXP",
+      "geoPAK10": 8,
+      "profitConsistency": 85,
+      "lossRatio": 2.68,
+      "dividendYield": 1.12,
+      "priceEUR": 138,
+      "gd200EUR": 150.98,
+      "trend": "Abwärtstrend",
+      "trendSince": "05.11.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Broadcom",
-      "wkn": "A2JG9Z"
+      "wkn": "A2JG9Z",
+      "geoPAK10": 31,
+      "profitConsistency": 95,
+      "lossRatio": 2.31,
+      "dividendYield": 0.81,
+      "priceEUR": 294.55,
+      "gd200EUR": 321.45,
+      "trend": "Abwärtstrend",
+      "trendSince": "19.11.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Cadence",
-      "wkn": "873567"
+      "wkn": "873567",
+      "geoPAK10": 25,
+      "profitConsistency": 95,
+      "lossRatio": 2.07,
+      "dividendYield": 0,
+      "priceEUR": 268.95,
+      "gd200EUR": 287.76,
+      "trend": "Abwärtstrend",
+      "trendSince": "16.11.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Casella Waste Systems",
-      "wkn": "910249"
+      "wkn": "910249",
+      "geoPAK10": 21,
+      "profitConsistency": 89,
+      "lossRatio": 2.16,
+      "dividendYield": 0,
+      "priceEUR": 91.44,
+      "gd200EUR": 77.7,
+      "trend": "Aufwärtstrend",
+      "trendSince": "21.10.2026",
+      "comment": "Halten"
+    },
+    {
+      "name": "Casey`s General Stores",
+      "wkn": "885039",
+      "geoPAK10": 20,
+      "profitConsistency": 94,
+      "lossRatio": 2.23,
+      "dividendYield": 0.37,
+      "priceEUR": 650.8,
+      "gd200EUR": 650.99,
+      "trend": "Abwärtstrend",
+      "trendSince": "09.09.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Caterpillar",
-      "wkn": "850598"
+      "wkn": "850598",
+      "geoPAK10": 19,
+      "profitConsistency": 91,
+      "lossRatio": 2.85,
+      "dividendYield": 1.1,
+      "priceEUR": 546.4,
+      "gd200EUR": 695.16,
+      "trend": "Abwärtstrend",
+      "trendSince": "13.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Cintas",
-      "wkn": "880205"
+      "wkn": "880205",
+      "geoPAK10": 22,
+      "profitConsistency": 94,
+      "lossRatio": 1.78,
+      "dividendYield": 0.95,
+      "priceEUR": 201.35,
+      "gd200EUR": 168.93,
+      "trend": "Aufwärtstrend",
+      "trendSince": "13.07.2026",
+      "comment": "Halten"
     },
     {
       "name": "Comfort Systems USA",
-      "wkn": "907784"
+      "wkn": "907784",
+      "geoPAK10": 42,
+      "profitConsistency": 93,
+      "lossRatio": 3.02,
+      "dividendYield": 0.26,
+      "priceEUR": 1126,
+      "gd200EUR": 1394.4,
+      "trend": "Abwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Constellation Software",
-      "wkn": "A0JM27"
+      "wkn": "A0JM27",
+      "geoPAK10": 16,
+      "profitConsistency": 91,
+      "lossRatio": 2.4,
+      "dividendYield": 0.18,
+      "priceEUR": 2046,
+      "gd200EUR": 1795.94,
+      "trend": "Aufwärtstrend",
+      "trendSince": "24.09.2026",
+      "comment": "Nachkauf"
     },
     {
       "name": "Costco Wholesale",
-      "wkn": "888351"
-    },
-    {
-      "name": "CTS Eventim",
-      "wkn": "547030"
+      "wkn": "888351",
+      "geoPAK10": 21,
+      "profitConsistency": 93,
+      "lossRatio": 1.62,
+      "dividendYield": 0.53,
+      "priceEUR": 1014.4,
+      "gd200EUR": 856.12,
+      "trend": "Aufwärtstrend",
+      "trendSince": "07.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Danaher",
-      "wkn": "866197"
+      "wkn": "866197",
+      "geoPAK10": 12,
+      "profitConsistency": 77,
+      "lossRatio": 2.09,
+      "dividendYield": 0.69,
+      "priceEUR": 214.8,
+      "gd200EUR": 176.31,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.09.2026",
+      "comment": "Nachkauf"
     },
     {
       "name": "Deutsche Börse",
-      "wkn": "581005"
+      "wkn": "581005",
+      "geoPAK10": 14,
+      "profitConsistency": 94,
+      "lossRatio": 1.58,
+      "dividendYield": 1.33,
+      "priceEUR": 315.4,
+      "gd200EUR": 271.52,
+      "trend": "Aufwärtstrend",
+      "trendSince": "03.03.2026",
+      "comment": "Nachkauf"
     },
     {
       "name": "Ecolab",
-      "wkn": "854545"
+      "wkn": "854545",
+      "geoPAK10": 10,
+      "profitConsistency": 83,
+      "lossRatio": 2.14,
+      "dividendYield": 0.93,
+      "priceEUR": 290.5,
+      "gd200EUR": 241.79,
+      "trend": "Aufwärtstrend",
+      "trendSince": "23.09.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Edwards Lifesciences",
-      "wkn": "936853"
+      "wkn": "936853",
+      "geoPAK10": 12,
+      "profitConsistency": 74,
+      "lossRatio": 2.85,
+      "dividendYield": 0,
+      "priceEUR": 99.06,
+      "gd200EUR": 77.15,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.05.2026",
+      "comment": "Halten"
     },
     {
       "name": "Eli Lilly",
-      "wkn": "858560"
+      "wkn": "858560",
+      "geoPAK10": 33,
+      "profitConsistency": 95,
+      "lossRatio": 2.3,
+      "dividendYield": 0.49,
+      "priceEUR": 1311.4,
+      "gd200EUR": 996.28,
+      "trend": "Aufwärtstrend",
+      "trendSince": "30.04.2026",
+      "comment": "Halten"
     },
     {
       "name": "Elmos Semiconductor",
-      "wkn": "567710"
+      "wkn": "567710",
+      "geoPAK10": 19,
+      "profitConsistency": 88,
+      "lossRatio": 4.02,
+      "dividendYield": 1.32,
+      "priceEUR": 114,
+      "gd200EUR": 150.8,
+      "trend": "Abwärtstrend",
+      "trendSince": "08.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "EMCOR Group",
-      "wkn": "898814"
+      "wkn": "898814",
+      "geoPAK10": 26,
+      "profitConsistency": 91,
+      "lossRatio": 2.18,
+      "dividendYield": 0.24,
+      "priceEUR": 620.4,
+      "gd200EUR": 669.04,
+      "trend": "Abwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Fastenal",
-      "wkn": "887891"
+      "wkn": "887891",
+      "geoPAK10": 17,
+      "profitConsistency": 94,
+      "lossRatio": 1.96,
+      "dividendYield": 1.96,
+      "priceEUR": 48.96,
+      "gd200EUR": 42.13,
+      "trend": "Aufwärtstrend",
+      "trendSince": "03.06.2026",
+      "comment": "Halten"
     },
     {
       "name": "FICO",
-      "wkn": "873369"
+      "wkn": "873369",
+      "geoPAK10": 18,
+      "profitConsistency": 91,
+      "lossRatio": 3.29,
+      "dividendYield": 0,
+      "priceEUR": 602.5,
+      "gd200EUR": 889.85,
+      "trend": "Abwärtstrend",
+      "trendSince": "29.07.2026",
+      "comment": "Keine Käufe"
+    },
+    {
+      "name": "Fortinet",
+      "wkn": "A0YEFE",
+      "geoPAK10": 35,
+      "profitConsistency": 92,
+      "lossRatio": 3.01,
+      "dividendYield": 0,
+      "priceEUR": 161,
+      "gd200EUR": 119.03,
+      "trend": "Kaufsignal",
+      "trendSince": "23.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Games Workshop Group",
-      "wkn": "900512"
+      "wkn": "900512",
+      "geoPAK10": 31,
+      "profitConsistency": 90,
+      "lossRatio": 2.52,
+      "dividendYield": 2.96,
+      "priceEUR": 196.6,
+      "gd200EUR": 216.9,
+      "trend": "Abwärtstrend",
+      "trendSince": "01.09.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Graco",
-      "wkn": "859357"
+      "wkn": "859357",
+      "geoPAK10": 8,
+      "profitConsistency": 87,
+      "lossRatio": 2.07,
+      "dividendYield": 1.62,
+      "priceEUR": 67.3,
+      "gd200EUR": 68.15,
+      "trend": "Abwärtstrend",
+      "trendSince": "22.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Hannover Rück",
-      "wkn": "840221"
+      "wkn": "840221",
+      "geoPAK10": 11,
+      "profitConsistency": 91,
+      "lossRatio": 1.67,
+      "dividendYield": 4.28,
+      "priceEUR": 292,
+      "gd200EUR": 259.42,
+      "trend": "Aufwärtstrend",
+      "trendSince": "02.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Hermès",
-      "wkn": "886670"
+      "wkn": "886670",
+      "geoPAK10": 12,
+      "profitConsistency": 89,
+      "lossRatio": 2.27,
+      "dividendYield": 1.38,
+      "priceEUR": 1304.5,
+      "gd200EUR": 1549.96,
+      "trend": "Abwärtstrend",
+      "trendSince": "16.01.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Home Depot",
-      "wkn": "866953"
+      "wkn": "866953",
+      "geoPAK10": 10,
+      "profitConsistency": 86,
+      "lossRatio": 2.26,
+      "dividendYield": 2.56,
+      "priceEUR": 335.15,
+      "gd200EUR": 286.46,
+      "trend": "Aufwärtstrend",
+      "trendSince": "29.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Howmet Aerospace",
-      "wkn": "A2PZ2D"
+      "wkn": "A2PZ2D",
+      "geoPAK10": 28,
+      "profitConsistency": 90,
+      "lossRatio": 2.44,
+      "dividendYield": 0.21,
+      "priceEUR": 210,
+      "gd200EUR": 215.79,
+      "trend": "Abwärtstrend",
+      "trendSince": "09.09.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "IDEXX Laboratories",
-      "wkn": "888210"
+      "wkn": "888210",
+      "geoPAK10": 17,
+      "profitConsistency": 84,
+      "lossRatio": 2.4,
+      "dividendYield": 0,
+      "priceEUR": 661.8,
+      "gd200EUR": 501.15,
+      "trend": "Aufwärtstrend",
+      "trendSince": "23.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Intuitive Surgical",
-      "wkn": "888024"
+      "wkn": "888024",
+      "geoPAK10": 17,
+      "profitConsistency": 90,
+      "lossRatio": 2.61,
+      "dividendYield": 0,
+      "priceEUR": 388.75,
+      "gd200EUR": 368.5,
+      "trend": "Kaufsignal",
+      "trendSince": "23.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Itochu",
-      "wkn": "855471"
+      "wkn": "855471",
+      "geoPAK10": 17,
+      "profitConsistency": 95,
+      "lossRatio": 1.66,
+      "dividendYield": 1.8,
+      "priceEUR": 13.4,
+      "gd200EUR": 11.48,
+      "trend": "Aufwärtstrend",
+      "trendSince": "20.08.2026",
+      "comment": "Halten"
     },
     {
       "name": "ITW",
-      "wkn": "861219"
+      "wkn": "861219",
+      "geoPAK10": 8,
+      "profitConsistency": 88,
+      "lossRatio": 1.78,
+      "dividendYield": 2.37,
+      "priceEUR": 267.6,
+      "gd200EUR": 235.97,
+      "trend": "Aufwärtstrend",
+      "trendSince": "02.10.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Jabil",
-      "wkn": "886423"
+      "wkn": "886423",
+      "geoPAK10": 25,
+      "profitConsistency": 93,
+      "lossRatio": 2.86,
+      "dividendYield": 0.13,
+      "priceEUR": 225.9,
+      "gd200EUR": 267.87,
+      "trend": "Abwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "KLA Corp.",
-      "wkn": "865884"
+      "wkn": "865884",
+      "geoPAK10": 32,
+      "profitConsistency": 95,
+      "lossRatio": 2.84,
+      "dividendYield": 0.52,
+      "priceEUR": 134.2,
+      "gd200EUR": 159.44,
+      "trend": "Abwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Lam Research",
-      "wkn": "A40L1V"
+      "wkn": "A40L1V",
+      "geoPAK10": 30,
+      "profitConsistency": 92,
+      "lossRatio": 3.6,
+      "dividendYield": 0.52,
+      "priceEUR": 182.92,
+      "gd200EUR": 246.95,
+      "trend": "Abwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Lindt Sprüngli",
-      "wkn": "870503"
+      "wkn": "870503",
+      "geoPAK10": 6,
+      "profitConsistency": 87,
+      "lossRatio": 2.21,
+      "dividendYield": 2.15,
+      "priceEUR": 9090,
+      "gd200EUR": 10072,
+      "trend": "Abwärtstrend",
+      "trendSince": "10.03.2026",
+      "comment": "Absteiger*"
     },
     {
       "name": "LSE Group",
-      "wkn": "A0JEJF"
+      "wkn": "A0JEJF",
+      "geoPAK10": 12,
+      "profitConsistency": 86,
+      "lossRatio": 2.16,
+      "dividendYield": 1.46,
+      "priceEUR": 123.6,
+      "gd200EUR": 104.89,
+      "trend": "Aufwärtstrend",
+      "trendSince": "16.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Lonza Group",
-      "wkn": "928619"
+      "wkn": "928619",
+      "geoPAK10": 15,
+      "profitConsistency": 82,
+      "lossRatio": 2.17,
+      "dividendYield": 0.58,
+      "priceEUR": 753.2,
+      "gd200EUR": 598.95,
+      "trend": "Aufwärtstrend",
+      "trendSince": "17.09.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "LVMH",
-      "wkn": "853292"
+      "wkn": "853292",
+      "geoPAK10": 7,
+      "profitConsistency": 76,
+      "lossRatio": 2.59,
+      "dividendYield": 3.29,
+      "priceEUR": 395,
+      "gd200EUR": 450.59,
+      "trend": "Abwärtstrend",
+      "trendSince": "27.02.2026",
+      "comment": "Absteiger*"
     },
     {
       "name": "L´Oréal",
-      "wkn": "853888"
+      "wkn": "853888",
+      "geoPAK10": 10,
+      "profitConsistency": 84,
+      "lossRatio": 1.8,
+      "dividendYield": 1.56,
+      "priceEUR": 463,
+      "gd200EUR": 385.53,
+      "trend": "Aufwärtstrend",
+      "trendSince": "09.10.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Mastercard",
-      "wkn": "A0F602"
+      "wkn": "A0F602",
+      "geoPAK10": 19,
+      "profitConsistency": 94,
+      "lossRatio": 1.55,
+      "dividendYield": 0.52,
+      "priceEUR": 617.2,
+      "gd200EUR": 482.06,
+      "trend": "Aufwärtstrend",
+      "trendSince": "01.07.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "McDonald's",
-      "wkn": "856958"
+      "wkn": "856958",
+      "geoPAK10": 7,
+      "profitConsistency": 86,
+      "lossRatio": 1.63,
+      "dividendYield": 2.71,
+      "priceEUR": 262.7,
+      "gd200EUR": 241.52,
+      "trend": "Aufwärtstrend",
+      "trendSince": "04.11.2026",
+      "comment": "Halten"
     },
     {
       "name": "MercadoLibre",
-      "wkn": "A0MYNP"
+      "wkn": "A0MYNP",
+      "geoPAK10": 22,
+      "profitConsistency": 88,
+      "lossRatio": 3.14,
+      "dividendYield": 0,
+      "priceEUR": 1356.4,
+      "gd200EUR": 1516.24,
+      "trend": "Abwärtstrend",
+      "trendSince": "05.11.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Mettler-Toledo",
-      "wkn": "910553"
+      "wkn": "910553",
+      "geoPAK10": 12,
+      "profitConsistency": 80,
+      "lossRatio": 2.51,
+      "dividendYield": 0,
+      "priceEUR": 1563,
+      "gd200EUR": 1195.83,
+      "trend": "Aufwärtstrend",
+      "trendSince": "16.09.2026",
+      "comment": "Halten"
+    },
+    {
+      "name": "Micron Technology",
+      "wkn": "869020",
+      "geoPAK10": 38,
+      "profitConsistency": 89,
+      "lossRatio": 3.95,
+      "dividendYield": 0.08,
+      "priceEUR": 673.9,
+      "gd200EUR": 696.85,
+      "trend": "Trend-Bruch",
+      "trendSince": "04.12.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Microsoft",
-      "wkn": "870747"
+      "wkn": "870747",
+      "geoPAK10": 22,
+      "profitConsistency": 94,
+      "lossRatio": 1.89,
+      "dividendYield": 0.87,
+      "priceEUR": 413.8,
+      "gd200EUR": 392,
+      "trend": "Aufwärtstrend",
+      "trendSince": "30.07.2026",
+      "comment": "Nachkauf"
     },
     {
       "name": "Mitsui & Co",
-      "wkn": "853656"
+      "wkn": "853656",
+      "geoPAK10": 16,
+      "profitConsistency": 91,
+      "lossRatio": 2.08,
+      "dividendYield": 2.43,
+      "priceEUR": 27.22,
+      "gd200EUR": 28.66,
+      "trend": "Abwärtstrend",
+      "trendSince": "17.11.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Monolithic Power Systems",
-      "wkn": "A0DLC4"
+      "wkn": "A0DLC4",
+      "geoPAK10": 30,
+      "profitConsistency": 94,
+      "lossRatio": 3.32,
+      "dividendYield": 0.57,
+      "priceEUR": 1295.5,
+      "gd200EUR": 1164.37,
+      "trend": "Kaufsignal",
+      "trendSince": "30.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Moody‘s",
-      "wkn": "915246"
+      "wkn": "915246",
+      "geoPAK10": 15,
+      "profitConsistency": 91,
+      "lossRatio": 2.01,
+      "dividendYield": 0.77,
+      "priceEUR": 451,
+      "gd200EUR": 408.62,
+      "trend": "Aufwärtstrend",
+      "trendSince": "09.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Motorola Solutions",
-      "wkn": "A0YHMA"
+      "wkn": "A0YHMA",
+      "geoPAK10": 21,
+      "profitConsistency": 93,
+      "lossRatio": 1.98,
+      "dividendYield": 0.85,
+      "priceEUR": 524.4,
+      "gd200EUR": 394.9,
+      "trend": "Aufwärtstrend",
+      "trendSince": "24.07.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "MSCI Inc.",
-      "wkn": "A0M63R"
+      "wkn": "A0M63R",
+      "geoPAK10": 21,
+      "profitConsistency": 87,
+      "lossRatio": 1.92,
+      "dividendYield": 1.09,
+      "priceEUR": 610,
+      "gd200EUR": 508.33,
+      "trend": "Aufwärtstrend",
+      "trendSince": "09.10.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "MTU Aero Engines",
-      "wkn": "A0D9PT"
+      "wkn": "A0D9PT",
+      "geoPAK10": 11,
+      "profitConsistency": 82,
+      "lossRatio": 2.49,
+      "dividendYield": 0.63,
+      "priceEUR": 346.8,
+      "gd200EUR": 337.4,
+      "trend": "Kaufsignal",
+      "trendSince": "23.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Münchener Rück",
-      "wkn": "843002"
+      "wkn": "843002",
+      "geoPAK10": 13,
+      "profitConsistency": 91,
+      "lossRatio": 1.87,
+      "dividendYield": 3.52,
+      "priceEUR": 568.2,
+      "gd200EUR": 521.58,
+      "trend": "Aufwärtstrend",
+      "trendSince": "07.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Nasdaq Inc.",
-      "wkn": "813516"
+      "wkn": "813516",
+      "geoPAK10": 17,
+      "profitConsistency": 92,
+      "lossRatio": 2.01,
+      "dividendYield": 1.12,
+      "priceEUR": 102.4,
+      "gd200EUR": 81.05,
+      "trend": "Aufwärtstrend",
+      "trendSince": "17.09.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Nemetschek",
-      "wkn": "645290"
+      "wkn": "645290",
+      "geoPAK10": 11,
+      "profitConsistency": 82,
+      "lossRatio": 3.93,
+      "dividendYield": 1.24,
+      "priceEUR": 54.75,
+      "gd200EUR": 62.64,
+      "trend": "Abwärtstrend",
+      "trendSince": "16.11.2026",
+      "comment": "Absteiger*"
     },
     {
       "name": "Netflix",
-      "wkn": "552484"
+      "wkn": "552484",
+      "geoPAK10": 15,
+      "profitConsistency": 83,
+      "lossRatio": 3.29,
+      "dividendYield": 0,
+      "priceEUR": 53.38,
+      "gd200EUR": 68.67,
+      "trend": "Abwärtstrend",
+      "trendSince": "17.04.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "NextEra Energy",
-      "wkn": "A1CZ4H"
+      "wkn": "A1CZ4H",
+      "geoPAK10": 10,
+      "profitConsistency": 82,
+      "lossRatio": 2.14,
+      "dividendYield": 2.56,
+      "priceEUR": 81.49,
+      "gd200EUR": 75.82,
+      "trend": "Aufwärtstrend",
+      "trendSince": "04.11.2026",
+      "comment": "Halten"
     },
     {
       "name": "Nvidia",
-      "wkn": "918422"
+      "wkn": "918422",
+      "geoPAK10": 47,
+      "profitConsistency": 93,
+      "lossRatio": 3.42,
+      "dividendYield": 0.72,
+      "priceEUR": 128.34,
+      "gd200EUR": 176.24,
+      "trend": "Abwärtstrend",
+      "trendSince": "05.11.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "O'Reilly Automotive",
-      "wkn": "A1H5JY"
+      "wkn": "A1H5JY",
+      "geoPAK10": 20,
+      "profitConsistency": 94,
+      "lossRatio": 1.87,
+      "dividendYield": 0,
+      "priceEUR": 84.16,
+      "gd200EUR": 78.46,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Old Dominion Freight Line",
-      "wkn": "923655"
+      "wkn": "923655",
+      "geoPAK10": 19,
+      "profitConsistency": 87,
+      "lossRatio": 2.48,
+      "dividendYield": 0.6,
+      "priceEUR": 170.88,
+      "gd200EUR": 173.86,
+      "trend": "Abwärtstrend",
+      "trendSince": "01.09.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Parker-Hannifin",
-      "wkn": "855950"
+      "wkn": "855950",
+      "geoPAK10": 20,
+      "profitConsistency": 93,
+      "lossRatio": 2.17,
+      "dividendYield": 0.76,
+      "priceEUR": 877.6,
+      "gd200EUR": 823.26,
+      "trend": "Kaufsignal",
+      "trendSince": "30.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Progressive",
-      "wkn": "865496"
+      "wkn": "865496",
+      "geoPAK10": 19,
+      "profitConsistency": 93,
+      "lossRatio": 1.7,
+      "dividendYield": 6.04,
+      "priceEUR": 212.3,
+      "gd200EUR": 185.58,
+      "trend": "Aufwärtstrend",
+      "trendSince": "28.09.2026",
+      "comment": "Halten"
     },
     {
       "name": "Quanta Services",
-      "wkn": "912294"
+      "wkn": "912294",
+      "geoPAK10": 33,
+      "profitConsistency": 93,
+      "lossRatio": 2.28,
+      "dividendYield": 0.07,
+      "priceEUR": 603,
+      "gd200EUR": 556.4,
+      "trend": "Kaufsignal",
+      "trendSince": "01.12.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Republic Services",
-      "wkn": "915201"
+      "wkn": "915201",
+      "geoPAK10": 15,
+      "profitConsistency": 92,
+      "lossRatio": 1.58,
+      "dividendYield": 1,
+      "priceEUR": 232.8,
+      "gd200EUR": 192.4,
+      "trend": "Aufwärtstrend",
+      "trendSince": "05.10.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "RWE",
-      "wkn": "703712"
+      "wkn": "703712",
+      "geoPAK10": 14,
+      "profitConsistency": 84,
+      "lossRatio": 2.43,
+      "dividendYield": 1.97,
+      "priceEUR": 61.06,
+      "gd200EUR": 57.5,
+      "trend": "Kaufsignal",
+      "trendSince": "27.11.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "S&P Global",
-      "wkn": "A2AHZ7"
+      "wkn": "A2AHZ7",
+      "geoPAK10": 13,
+      "profitConsistency": 88,
+      "lossRatio": 2.13,
+      "dividendYield": 0.83,
+      "priceEUR": 432.1,
+      "gd200EUR": 374.1,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "SAP",
-      "wkn": "716460"
+      "wkn": "716460",
+      "geoPAK10": 8,
+      "profitConsistency": 81,
+      "lossRatio": 2.67,
+      "dividendYield": 1.25,
+      "priceEUR": 188.46,
+      "gd200EUR": 167.58,
+      "trend": "Aufwärtstrend",
+      "trendSince": "06.08.2026",
+      "comment": "Nachkauf"
     },
     {
       "name": "ServiceNow",
-      "wkn": "A1JX4P"
+      "wkn": "A1JX4P",
+      "geoPAK10": 17,
+      "profitConsistency": 86,
+      "lossRatio": 3.41,
+      "dividendYield": 0,
+      "priceEUR": 78.02,
+      "gd200EUR": 98.21,
+      "trend": "Abwärtstrend",
+      "trendSince": "29.10.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Sherwin-Williams",
-      "wkn": "856050"
+      "wkn": "856050",
+      "geoPAK10": 13,
+      "profitConsistency": 89,
+      "lossRatio": 2.26,
+      "dividendYield": 0.88,
+      "priceEUR": 330.8,
+      "gd200EUR": 288.76,
+      "trend": "Aufwärtstrend",
+      "trendSince": "14.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Siemens",
-      "wkn": "723610"
+      "wkn": "723610",
+      "geoPAK10": 8,
+      "profitConsistency": 82,
+      "lossRatio": 2.15,
+      "dividendYield": 2.01,
+      "priceEUR": 266.15,
+      "gd200EUR": 260.98,
+      "trend": "Kaufsignal",
+      "trendSince": "03.12.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Stryker",
-      "wkn": "864952"
+      "wkn": "864952",
+      "geoPAK10": 10,
+      "profitConsistency": 89,
+      "lossRatio": 2.12,
+      "dividendYield": 1.05,
+      "priceEUR": 296.2,
+      "gd200EUR": 276.48,
+      "trend": "Aufwärtstrend",
+      "trendSince": "04.11.2026",
+      "comment": "Halten"
     },
     {
       "name": "Swiss Life",
-      "wkn": "778237"
+      "wkn": "778237",
+      "geoPAK10": 14,
+      "profitConsistency": 93,
+      "lossRatio": 1.54,
+      "dividendYield": 3.6,
+      "priceEUR": 1054.5,
+      "gd200EUR": 980.68,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Halten"
     },
     {
       "name": "Synopsys",
-      "wkn": "883703"
+      "wkn": "883703",
+      "geoPAK10": 20,
+      "profitConsistency": 89,
+      "lossRatio": 2.97,
+      "dividendYield": 0,
+      "priceEUR": 382.5,
+      "gd200EUR": 384.94,
+      "trend": "Trend-Bruch",
+      "trendSince": "04.12.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "T-Mobile US",
-      "wkn": "A1T7LU"
+      "wkn": "A1T7LU",
+      "geoPAK10": 11,
+      "profitConsistency": 90,
+      "lossRatio": 2.16,
+      "dividendYield": 2.37,
+      "priceEUR": 158.96,
+      "gd200EUR": 158.62,
+      "trend": "Kaufsignal",
+      "trendSince": "04.12.2026",
+      "comment": "Kaufen"
     },
     {
       "name": "Talanx",
-      "wkn": "TLX100"
+      "wkn": "TLX100",
+      "geoPAK10": 15,
+      "profitConsistency": 86,
+      "lossRatio": 1.78,
+      "dividendYield": 2.64,
+      "priceEUR": 136.5,
+      "gd200EUR": 115.57,
+      "trend": "Aufwärtstrend",
+      "trendSince": "30.06.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Texas Instruments",
-      "wkn": "852654"
+      "wkn": "852654",
+      "geoPAK10": 14,
+      "profitConsistency": 87,
+      "lossRatio": 2.36,
+      "dividendYield": 1.99,
+      "priceEUR": 262.7,
+      "gd200EUR": 236.23,
+      "trend": "Aufwärtstrend",
+      "trendSince": "25.03.2026",
+      "comment": "Nachkauf"
     },
     {
       "name": "Thermo Fisher",
-      "wkn": "857209"
+      "wkn": "857209",
+      "geoPAK10": 16,
+      "profitConsistency": 82,
+      "lossRatio": 2.05,
+      "dividendYield": 0.25,
+      "priceEUR": 642.2,
+      "gd200EUR": 495.6,
+      "trend": "Aufwärtstrend",
+      "trendSince": "09.07.2026",
+      "comment": "Halten"
     },
     {
       "name": "TJX Companies",
-      "wkn": "854854"
+      "wkn": "854854",
+      "geoPAK10": 15,
+      "profitConsistency": 94,
+      "lossRatio": 1.78,
+      "dividendYield": 1.39,
+      "priceEUR": 127.5,
+      "gd200EUR": 130.18,
+      "trend": "Trend-Bruch",
+      "trendSince": "01.12.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Trane Technologies",
-      "wkn": "A2P09K"
+      "wkn": "A2P09K",
+      "geoPAK10": 21,
+      "profitConsistency": 94,
+      "lossRatio": 2.07,
+      "dividendYield": 0.89,
+      "priceEUR": 388.8,
+      "gd200EUR": 393.64,
+      "trend": "Stop-Buy",
+      "trendSince": "04.12.2026",
+      "comment": "Kurs: 394,00"
     },
     {
       "name": "TSMC",
-      "wkn": "909800"
+      "wkn": "909800",
+      "geoPAK10": 27,
+      "profitConsistency": 91,
+      "lossRatio": 2.83,
+      "dividendYield": 0.92,
+      "priceEUR": 330.5,
+      "gd200EUR": 353.49,
+      "trend": "Abwärtstrend",
+      "trendSince": "16.11.2026",
+      "comment": "Keine Käufe"
     },
     {
       "name": "Union Pacific",
-      "wkn": "858144"
+      "wkn": "858144",
+      "geoPAK10": 11,
+      "profitConsistency": 87,
+      "lossRatio": 1.98,
+      "dividendYield": 1.88,
+      "priceEUR": 278.1,
+      "gd200EUR": 241.81,
+      "trend": "Aufwärtstrend",
+      "trendSince": "02.02.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Visa",
-      "wkn": "A0NC7B"
+      "wkn": "A0NC7B",
+      "geoPAK10": 17,
+      "profitConsistency": 94,
+      "lossRatio": 1.49,
+      "dividendYield": 0.72,
+      "priceEUR": 400.15,
+      "gd200EUR": 310.64,
+      "trend": "Aufwärtstrend",
+      "trendSince": "16.06.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Walmart",
-      "wkn": "860853"
+      "wkn": "860853",
+      "geoPAK10": 18,
+      "profitConsistency": 96,
+      "lossRatio": 1.48,
+      "dividendYield": 0.78,
+      "priceEUR": 117.38,
+      "gd200EUR": 103.71,
+      "trend": "Kauflimit",
+      "trendSince": "14.10.2026",
+      "comment": "Kurs: 110,00"
     },
     {
       "name": "Waste Management",
-      "wkn": "893579"
+      "wkn": "893579",
+      "geoPAK10": 13,
+      "profitConsistency": 91,
+      "lossRatio": 1.77,
+      "dividendYield": 1.56,
+      "priceEUR": 223.6,
+      "gd200EUR": 197.93,
+      "trend": "Aufwärtstrend",
+      "trendSince": "15.10.2026",
+      "comment": "Halten, ATH"
     },
     {
       "name": "Yum! Brands",
-      "wkn": "909190"
+      "wkn": "909190",
+      "geoPAK10": 9,
+      "profitConsistency": 91,
+      "lossRatio": 1.78,
+      "dividendYield": 1.69,
+      "priceEUR": 155.05,
+      "gd200EUR": 133.96,
+      "trend": "Aufwärtstrend",
+      "trendSince": "16.10.2026",
+      "comment": "Halten, ATH"
     }
-  ]
+  ],
+  "pendingChanges": {
+    "effective": "2026-12-31",
+    "add": [
+      {
+        "name": "Air Liquide",
+        "wkn": "850133"
+      },
+      {
+        "name": "Iberdrola",
+        "wkn": "A0M46B"
+      },
+      {
+        "name": "Palo Alto Networks",
+        "wkn": "A1JZ0Q"
+      }
+    ],
+    "remove": [
+      "853292",
+      "645290",
+      "870503"
+    ]
+  }
 }
