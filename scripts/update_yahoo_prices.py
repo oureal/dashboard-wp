@@ -5,16 +5,43 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import UTC, datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from providers.base import ProviderError
 from providers.boersede_fund import BoersedeFundProvider
 from providers.monega_nav import MonegaNavProvider
-from providers.simple_page import APPROVED as SIMPLE_PAGE_APPROVED, SimplePageProvider
+from providers.simple_page import APPROVED as SIMPLE_PAGE_APPROVED
+from providers.simple_page import WISDOMTREE_BID_KIND, WISDOMTREE_ID, SimplePageProvider
 from providers.yfinance_provider import YFinanceProvider
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _verified_wisdomtree_fallback(quote, now):
+    approved = SIMPLE_PAGE_APPROVED[WISDOMTREE_ID]
+    if not quote or any(quote.get(key) != value for key, value in {
+        "provider": SimplePageProvider.name,
+        "quote_kind": WISDOMTREE_BID_KIND,
+        "isin": approved["isin"],
+        "currency": "EUR",
+        "exchange": approved["exchange"],
+        "provider_symbol": approved["provider_symbol"],
+        "source_url": approved["url"],
+    }.items()):
+        return False
+    try:
+        price = Decimal(quote["price"])
+        market_time = datetime.fromisoformat(quote["market_time"])
+        fetched_at = datetime.fromisoformat(quote["fetched_at"])
+        return (
+            price.is_finite() and price > 0
+            and market_time.utcoffset() is not None
+            and fetched_at.utcoffset() is not None
+            and market_time <= fetched_at <= now
+        )
+    except (InvalidOperation, KeyError, TypeError, ValueError, OverflowError):
+        return False
 
 
 def update_prices(
@@ -62,6 +89,16 @@ def update_prices(
                 continue
             except ProviderError as error:
                 warnings.append(f"{instrument_id}: simple page failed: {error}")
+
+        if instrument_id == WISDOMTREE_ID:
+            # Keep the depot valuation on the same Baader EUR bid convention.
+            # A pre-fix cache entry, fetch time or different venue is not proof.
+            if not _verified_wisdomtree_fallback(fallback, now):
+                detail = warnings[-1] if simple_page_provider is not None else "onvista provider unavailable"
+                raise ValueError(f"No verified WisdomTree depot quote; publication stopped ({detail})")
+            warnings.append(f"{instrument_id}: using last timestamp-verified Baader bid (stale)")
+            prices.append({**fallback, "status": "stale", "valuation_price_eur": fallback["price"]})
+            continue
 
         primary_provider = mapping.get("primary_provider", "yfinance")
         if mapping.get("enabled_for_test") and mapping.get("symbol"):
