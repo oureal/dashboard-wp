@@ -140,6 +140,21 @@ def main() -> int:
                     title = segments.nth(i).locator("title").text_content() or ""
                     assert "·" in title and "%" in title, f"Missing name/percentage tooltip for {selector} segment {i}"
 
+            page.locator('#nav button[data-page="watchlists"]').click()
+            page.locator("#rk-filter").select_option("1")
+            search = page.locator("#rk-search")
+            for wkn, name in (("A1JWRE", "SK Hynix (GDR)"), ("869020", "Micron Technology"),
+                              ("A3CNLD", "Marvell Technology"), ("A3CQU7", "Seagate Technology")):
+                search.fill(wkn)
+                rows = page.locator("#rk-rows tr")
+                assert rows.count() == 1, f"Watchlist 1: expected one row for {wkn}"
+                assert name in rows.first.inner_text()
+                rows.first.locator("button").click()
+                assert f"WKN {wkn}" in page.locator("#rk-detail h3").inner_text()
+            search.fill("A1JWRE")
+            page.locator("#rk-filter").select_option("2")
+            assert page.locator("#rk-rows tr").count() == 0, "Personal GDR leaked into Champions filter"
+
             require_no_browser_errors(browser_errors, "at end of smoke test")
             browser.close()
     finally:

@@ -1,0 +1,25 @@
+{
+  "addedOn": "2026-12-11",
+  "source": "Zwei vom Nutzer bereitgestellte Top-Listen; Identifikation nach WKN.",
+  "entries": [
+    {"wkn": "A2PN0R", "name": "Babcock & Wilcox"},
+    {"wkn": "A14WK0", "name": "Lumentum"},
+    {"wkn": "863060", "name": "Western Digital"},
+    {"wkn": "A2JQTG", "name": "Bloom Energy (Klasse A)"},
+    {"wkn": "A0LDA7", "name": "Ciena"},
+    {"wkn": "A0NAH2", "name": "5N Plus"},
+    {"wkn": "A1JWRE", "name": "SK Hynix (GDR)", "isin": "US78392B1070"},
+    {"wkn": "869020", "name": "Micron Technology", "isin": "US5951121038"},
+    {"wkn": "A2NB49", "name": "Ceres Power"},
+    {"wkn": "A3CQU7", "name": "Seagate Technology"},
+    {"wkn": "922230", "name": "AT&S"},
+    {"wkn": "A2N6WP", "name": "Dell Technologies (Klasse C)", "isin": "US24703L2025"},
+    {"wkn": "A0RM07", "name": "MaxLinear"},
+    {"wkn": "854866", "name": "Ibiden"},
+    {"wkn": "A2DKAC", "name": "Soitec"},
+    {"wkn": "863186", "name": "AMD", "isin": "US0079031078"},
+    {"wkn": "894983", "name": "Lenovo Group"},
+    {"wkn": "A1W58K", "name": "RingCentral"},
+    {"wkn": "A3CNLD", "name": "Marvell Technology", "isin": "US5738741041"}
+  ]
+}

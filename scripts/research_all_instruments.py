@@ -82,6 +82,42 @@ def wisdomtree_current_quote(entry, info, symbol, mapping, now):
     }
 
 
+
+def merge_watchlist_1(entries, additions):
+    """Add personal watchlist membership without changing holdings or Champions."""
+    codes = [item["wkn"] for item in additions]
+    if len(codes) != len(set(codes)) or any(not re.fullmatch(r"[A-Z0-9]{6}", code) for code in codes):
+        raise ValueError("Invalid or duplicate Watchlist 1 WKN")
+
+    for item in additions:
+        wkn, name, isin = item["wkn"], item["name"], item.get("isin")
+        matches = [
+            entry for entry in entries
+            if (wkn in (entry.get("watchlistWkn"), entry.get("championWkn"))
+                or (isin and isin == entry.get("isin"))
+                or name == entry.get("name"))
+        ]
+        if len(matches) > 1:
+            raise ValueError(f"Ambiguous Watchlist 1 identity: {wkn}")
+        if matches:
+            entry = matches[0]
+            known_wkns = {entry.get("watchlistWkn"), entry.get("championWkn")} - {None}
+            if known_wkns - {wkn} or (isin and entry.get("isin") not in (None, isin)):
+                raise ValueError(f"Conflicting Watchlist 1 identity: {wkn}")
+        else:
+            entry = {
+                "name": name, "country": "", "sector": "",
+                "source": "1", "status": "Watchlist", "rank": len(entries) + 1,
+                "valuationType": "EPS", "baseGrowth": None, "fit": None, "quality": None,
+                "rankingScore": None, "priority": "Noch nicht bewertet",
+                "deepAnalysis": {"filing": "Noch nicht recherchiert"},
+            }
+            if isin:
+                entry["isin"] = isin
+            entries.append(entry)
+        entry["watchlist1"] = True
+        entry["watchlistWkn"] = wkn
+
 def main():
     html=HTML.read_text(encoding="utf-8")
     anchor=html.index("<!-- investment-ranking-v2:start -->")
@@ -154,6 +190,8 @@ def main():
         SYMBOLS[name]=champion_symbols[item["wkn"]]
     if len({e.get("championWkn") for e in entries if e.get("watchlist2")})!=100:
         raise ValueError("Champions integration incomplete")
+    watchlist_1 = json.loads((ROOT / "data/market-data/watchlist-1-additions.json").read_text())
+    merge_watchlist_1(entries, watchlist_1["entries"])
     for e in entries:
         name=e["name"]; symbol=SYMBOLS.get(name)
         if name=="Roche": symbol="ROG.SW"
