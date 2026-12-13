@@ -9,7 +9,7 @@
       "provider_symbol": "BRK-B",
       "exchange": "NYSE",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:38.216223Z",
+      "fetched_at": "2026-12-13T14:24:31.179405Z",
       "status": "fresh",
       "valuation_price_eur": "521.0209931945573883078369141"
     },
@@ -21,7 +21,7 @@
       "provider_symbol": "4GLD.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:38.590730Z",
+      "fetched_at": "2026-12-13T14:24:31.925151Z",
       "status": "fresh",
       "valuation_price_eur": "110.62999725341797"
     },
@@ -33,7 +33,7 @@
       "provider_symbol": "ALV.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:38.837692Z",
+      "fetched_at": "2026-12-13T14:24:32.346118Z",
       "status": "fresh",
       "valuation_price_eur": "451.8999938964844"
     },
@@ -45,7 +45,7 @@
       "provider_symbol": "MSFT",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:39.054912Z",
+      "fetched_at": "2026-12-13T14:24:32.754323Z",
       "status": "fresh",
       "valuation_price_eur": "408.7643725919752206915202260"
     },
@@ -57,7 +57,7 @@
       "provider_symbol": "LLY",
       "exchange": "NYSE",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:39.347628Z",
+      "fetched_at": "2026-12-13T14:24:33.206636Z",
       "status": "fresh",
       "valuation_price_eur": "1277.519889603841902603918457"
     },
@@ -69,7 +69,7 @@
       "provider_symbol": "SIE.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:39.594783Z",
+      "fetched_at": "2026-12-13T14:24:33.636414Z",
       "status": "fresh",
       "valuation_price_eur": "260.1000061035156"
     },
@@ -81,7 +81,7 @@
       "provider_symbol": "HBC1.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:39.843517Z",
+      "fetched_at": "2026-12-13T14:24:34.137679Z",
       "status": "fresh",
       "valuation_price_eur": "14.663999557495117"
     },
@@ -93,7 +93,7 @@
       "provider_symbol": "AAPL",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:40.106504Z",
+      "fetched_at": "2026-12-13T14:24:34.569626Z",
       "status": "fresh",
       "valuation_price_eur": "314.6735721647692416441325307"
     },
@@ -105,7 +105,7 @@
       "provider_symbol": "LIN",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:40.350935Z",
+      "fetched_at": "2026-12-13T14:24:35.027683Z",
       "status": "fresh",
       "valuation_price_eur": "468.8371465074997204756530762"
     },
@@ -116,8 +116,8 @@
       "provider": "simple_page",
       "provider_symbol": "LU2115464500",
       "exchange": "Stuttgart (EUWAX)",
-      "market_time": "2026-12-12",
-      "fetched_at": "2026-12-12T11:20:42.127424Z",
+      "market_time": "2026-12-13",
+      "fetched_at": "2026-12-13T14:24:35.452436Z",
       "status": "fresh",
       "isin": "LU2115464500",
       "valuation_price_eur": "144.50",
@@ -131,7 +131,7 @@
       "provider_symbol": "EXI2.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:42.349477Z",
+      "fetched_at": "2026-12-13T14:24:35.854115Z",
       "status": "fresh",
       "valuation_price_eur": "108.83999633789062"
     },
@@ -142,8 +142,8 @@
       "provider": "simple_page",
       "provider_symbol": "LU2479335734",
       "exchange": "Stuttgart (EUWAX)",
-      "market_time": "2026-12-12",
-      "fetched_at": "2026-12-12T11:20:43.865585Z",
+      "market_time": "2026-12-13",
+      "fetched_at": "2026-12-13T14:24:37.594085Z",
       "status": "fresh",
       "isin": "LU2479335734",
       "valuation_price_eur": "141.13",
@@ -157,7 +157,7 @@
       "provider_symbol": "NVDA",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:44.096342Z",
+      "fetched_at": "2026-12-13T14:24:37.995374Z",
       "status": "fresh",
       "valuation_price_eur": "118.5008740508546979088265061"
     },
@@ -169,7 +169,7 @@
       "provider_symbol": "AMD",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:44.296577Z",
+      "fetched_at": "2026-12-13T14:24:38.446712Z",
       "status": "fresh",
       "valuation_price_eur": "390.5241721802940762678263783"
     },
@@ -181,7 +181,7 @@
       "provider_symbol": "EUNL.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:44.487819Z",
+      "fetched_at": "2026-12-13T14:24:38.813998Z",
       "status": "fresh",
       "valuation_price_eur": "126.63500213623047"
     },
@@ -193,7 +193,7 @@
       "provider_symbol": "GOOG",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:44.701304Z",
+      "fetched_at": "2026-12-13T14:24:39.195600Z",
       "status": "fresh",
       "valuation_price_eur": "246.0521469652558205782653809"
     },
@@ -205,7 +205,7 @@
       "provider_symbol": "MU",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:44.971909Z",
+      "fetched_at": "2026-12-13T14:24:39.607157Z",
       "status": "fresh",
       "valuation_price_eur": "703.172095164656654175"
     },
@@ -217,22 +217,22 @@
       "provider_symbol": "IS3S.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:45.163831Z",
+      "fetched_at": "2026-12-13T14:24:39.973889Z",
       "status": "fresh",
       "valuation_price_eur": "68.87999725341797"
     },
     {
       "instrument_id": "wisdomtree-physical-bitcoin",
-      "price": "10.3053",
+      "price": "10.5292",
       "currency": "EUR",
       "provider": "simple_page",
       "provider_symbol": "WBIT",
       "exchange": "Baader Trading",
-      "market_time": "2026-12-11T21:59:40.131000Z",
-      "fetched_at": "2026-12-12T11:20:45.609332Z",
+      "market_time": "2026-12-12T17:59:50.125000Z",
+      "fetched_at": "2026-12-13T14:24:40.990144Z",
       "status": "fresh",
       "isin": "GB00BJYDH287",
-      "valuation_price_eur": "10.3053",
+      "valuation_price_eur": "10.5292",
       "source_url": "https://www.onvista.de/derivate/ETCs/166422207-A3GKGK-GB00BJYDH287",
       "quote_kind": "onvista_baader_bid"
     },
@@ -244,7 +244,7 @@
       "provider_symbol": "MRVL",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:45.823803Z",
+      "fetched_at": "2026-12-13T14:24:41.447689Z",
       "status": "fresh",
       "valuation_price_eur": "138.3207116159801450580867469"
     },
@@ -256,7 +256,7 @@
       "provider_symbol": "TSM",
       "exchange": "NYSE",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:46.055268Z",
+      "fetched_at": "2026-12-13T14:24:41.849266Z",
       "status": "fresh",
       "valuation_price_eur": "307.5373230195054763571736217"
     },
@@ -268,7 +268,7 @@
       "provider_symbol": "AVGO",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:46.282463Z",
+      "fetched_at": "2026-12-13T14:24:42.311134Z",
       "status": "fresh",
       "valuation_price_eur": "325.9633464157486811782653809"
     },
@@ -280,7 +280,7 @@
       "provider_symbol": "ENR.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:46.485525Z",
+      "fetched_at": "2026-12-13T14:24:42.760668Z",
       "status": "fresh",
       "valuation_price_eur": "123.0199966430664"
     },
@@ -292,7 +292,7 @@
       "provider_symbol": "AMZN",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:46.682928Z",
+      "fetched_at": "2026-12-13T14:24:43.131535Z",
       "status": "fresh",
       "valuation_price_eur": "234.5207858201856725669132531"
     },
@@ -304,7 +304,7 @@
       "provider_symbol": "SU.PA",
       "exchange": "Paris",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:46.932422Z",
+      "fetched_at": "2026-12-13T14:24:43.610733Z",
       "status": "fresh",
       "valuation_price_eur": "226.0"
     },
@@ -316,7 +316,7 @@
       "provider_symbol": "EXIE.DE",
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:47.131931Z",
+      "fetched_at": "2026-12-13T14:24:44.079805Z",
       "status": "fresh",
       "valuation_price_eur": "7.794000148773193"
     },
@@ -328,7 +328,7 @@
       "provider_symbol": "TSWE.AS",
       "exchange": "Amsterdam",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:47.356939Z",
+      "fetched_at": "2026-12-13T14:24:44.469586Z",
       "status": "fresh",
       "valuation_price_eur": "41.900001525878906"
     },
@@ -340,7 +340,7 @@
       "provider_symbol": "ASML.AS",
       "exchange": "Amsterdam",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:47.586086Z",
+      "fetched_at": "2026-12-13T14:24:44.945287Z",
       "status": "fresh",
       "valuation_price_eur": "1214.800048828125"
     },
@@ -352,7 +352,7 @@
       "provider_symbol": "ISRG",
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
-      "fetched_at": "2026-12-12T11:20:47.782954Z",
+      "fetched_at": "2026-12-13T14:24:45.322561Z",
       "status": "fresh",
       "valuation_price_eur": "374.1609739041432788889079213"
     },
@@ -364,7 +364,7 @@
       "provider_symbol": "HO.PA",
       "exchange": "Paris",
       "market_time": "2026-12-11T00:00:00+01:00",
-      "fetched_at": "2026-12-12T11:20:48.026333Z",
+      "fetched_at": "2026-12-13T14:24:45.753710Z",
       "status": "fresh",
       "valuation_price_eur": "273.5"
     }

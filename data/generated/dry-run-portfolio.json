@@ -197,10 +197,10 @@
       "depot": "Depot 2",
       "instrument_id": "wisdomtree-physical-bitcoin",
       "quantity": 60.0,
-      "price": 10.3053,
+      "price": 10.5292,
       "currency": "EUR",
-      "valuation_price_eur": 10.3053,
-      "market_value_eur": 618.318,
+      "valuation_price_eur": 10.5292,
+      "market_value_eur": 631.752,
       "price_status": "fresh"
     },
     {
@@ -315,13 +315,13 @@
     }
   ],
   "cash": 4054.9,
-  "total": 117120.162988,
+  "total": 117133.596988,
   "direct_total": 64034.300749,
   "fund_etf_total": 41553.58441,
   "gold": 6859.05983,
-  "bitcoin_etp": 618.318,
+  "bitcoin_etp": 631.752,
   "resolved": 86127.065093,
-  "unresolved": 30993.097895,
+  "unresolved": 31006.531895,
   "companies": [
     {
       "name": "Berkshire Hathaway",
@@ -13483,7 +13483,7 @@
     },
     {
       "name": "wisdomtree-physical-bitcoin",
-      "value": 618.318
+      "value": 631.752
     },
     {
       "name": "marvell-technology",
@@ -13532,7 +13532,7 @@
   ],
   "top10": 60428.020218,
   "top20": 72741.459386,
-  "hhi": 706.760991,
+  "hhi": 706.598884,
   "validations": {
     "resolved_plus_unresolved_equals_total": true,
     "company_exposures_equal_resolved": true,
