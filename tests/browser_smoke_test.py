@@ -92,6 +92,16 @@ def main() -> int:
                             require_no_browser_errors(browser_errors, f"on page {page_id}")
                     count = locator.count()
                     assert count >= minimum, f"Page {page_id}: expected >= {minimum} elements for {selector}, got {count}"
+                if page_id == "dashboard":
+                    expected_companies = page.evaluate("""
+                        [...DATA.companies].sort((a, b) => b.total - a.total)
+                            .slice(0, 25).map(company => company.name)
+                    """)
+                    assert page.locator("#topBars .bar-row > div:first-child").all_text_contents() == expected_companies
+                    expected_assets = page.evaluate("""
+                        [...DATA.assets].sort((a, b) => b.value - a.value).map(asset => asset.name)
+                    """)
+                    assert page.locator("#assetLegend .legend-row span:nth-child(2)").all_text_contents() == expected_assets
                 require_no_browser_errors(browser_errors, f"on page {page_id}")
 
             page.locator('#nav button[data-page="history"]').click()
