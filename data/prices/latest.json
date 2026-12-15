@@ -10,7 +10,7 @@
       "exchange": "NYSE",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:31.179405Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "521.0209931945573883078369141"
     },
     {
@@ -22,7 +22,7 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:31.925151Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "110.62999725341797"
     },
     {
@@ -34,7 +34,7 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:32.346118Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "451.8999938964844"
     },
     {
@@ -46,7 +46,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:32.754323Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "408.7643725919752206915202260"
     },
     {
@@ -58,7 +58,7 @@
       "exchange": "NYSE",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:33.206636Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "1277.519889603841902603918457"
     },
     {
@@ -70,7 +70,7 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:33.636414Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "260.1000061035156"
     },
     {
@@ -82,7 +82,7 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:34.137679Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "14.663999557495117"
     },
     {
@@ -94,7 +94,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:34.569626Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "314.6735721647692416441325307"
     },
     {
@@ -106,21 +106,21 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:35.027683Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "468.8371465074997204756530762"
     },
     {
       "instrument_id": "boerse-de-aktienfonds",
-      "price": "144.50",
+      "price": "142.61",
       "currency": "EUR",
       "provider": "simple_page",
       "provider_symbol": "LU2115464500",
       "exchange": "Stuttgart (EUWAX)",
-      "market_time": "2026-12-13",
-      "fetched_at": "2026-12-13T14:24:35.452436Z",
+      "market_time": "2026-12-15",
+      "fetched_at": "2026-12-15T15:35:05.957674Z",
       "status": "fresh",
       "isin": "LU2115464500",
-      "valuation_price_eur": "144.50",
+      "valuation_price_eur": "142.61",
       "source_url": "https://www.boerse.de/fonds/boersede-Aktienfonds-thesaurierend/LU2115464500"
     },
     {
@@ -132,21 +132,21 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:35.854115Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "108.83999633789062"
     },
     {
       "instrument_id": "boerse-de-technologiefonds",
-      "price": "141.13",
+      "price": "140.57",
       "currency": "EUR",
       "provider": "simple_page",
       "provider_symbol": "LU2479335734",
       "exchange": "Stuttgart (EUWAX)",
-      "market_time": "2026-12-13",
-      "fetched_at": "2026-12-13T14:24:37.594085Z",
+      "market_time": "2026-12-15",
+      "fetched_at": "2026-12-15T15:35:08.188615Z",
       "status": "fresh",
       "isin": "LU2479335734",
-      "valuation_price_eur": "141.13",
+      "valuation_price_eur": "140.57",
       "source_url": "https://www.boerse.de/fonds/boersede-Technologiefonds-thesaurierend/LU2479335734"
     },
     {
@@ -158,7 +158,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:37.995374Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "118.5008740508546979088265061"
     },
     {
@@ -170,7 +170,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:38.446712Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "390.5241721802940762678263783"
     },
     {
@@ -182,7 +182,7 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:38.813998Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "126.63500213623047"
     },
     {
@@ -194,7 +194,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:39.195600Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "246.0521469652558205782653809"
     },
     {
@@ -206,7 +206,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:39.607157Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "703.172095164656654175"
     },
     {
@@ -218,21 +218,21 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:39.973889Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "68.87999725341797"
     },
     {
       "instrument_id": "wisdomtree-physical-bitcoin",
-      "price": "10.5292",
+      "price": "9.953",
       "currency": "EUR",
       "provider": "simple_page",
       "provider_symbol": "WBIT",
       "exchange": "Baader Trading",
-      "market_time": "2026-12-12T17:59:50.125000Z",
-      "fetched_at": "2026-12-13T14:24:40.990144Z",
+      "market_time": "2026-12-15T15:35:07.575000Z",
+      "fetched_at": "2026-12-15T15:35:08.911961Z",
       "status": "fresh",
       "isin": "GB00BJYDH287",
-      "valuation_price_eur": "10.5292",
+      "valuation_price_eur": "9.953",
       "source_url": "https://www.onvista.de/derivate/ETCs/166422207-A3GKGK-GB00BJYDH287",
       "quote_kind": "onvista_baader_bid"
     },
@@ -245,7 +245,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:41.447689Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "138.3207116159801450580867469"
     },
     {
@@ -257,7 +257,7 @@
       "exchange": "NYSE",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:41.849266Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "307.5373230195054763571736217"
     },
     {
@@ -269,7 +269,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:42.311134Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "325.9633464157486811782653809"
     },
     {
@@ -281,7 +281,7 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:42.760668Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "123.0199966430664"
     },
     {
@@ -293,7 +293,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:43.131535Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "234.5207858201856725669132531"
     },
     {
@@ -305,7 +305,7 @@
       "exchange": "Paris",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:43.610733Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "226.0"
     },
     {
@@ -317,7 +317,7 @@
       "exchange": "XETRA",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:44.079805Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "7.794000148773193"
     },
     {
@@ -329,7 +329,7 @@
       "exchange": "Amsterdam",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:44.469586Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "41.900001525878906"
     },
     {
@@ -341,7 +341,7 @@
       "exchange": "Amsterdam",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:44.945287Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "1214.800048828125"
     },
     {
@@ -353,7 +353,7 @@
       "exchange": "NasdaqGS",
       "market_time": "2026-12-11T00:00:00-05:00",
       "fetched_at": "2026-12-13T14:24:45.322561Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "374.1609739041432788889079213"
     },
     {
@@ -365,9 +365,37 @@
       "exchange": "Paris",
       "market_time": "2026-12-11T00:00:00+01:00",
       "fetched_at": "2026-12-13T14:24:45.753710Z",
-      "status": "fresh",
+      "status": "stale",
       "valuation_price_eur": "273.5"
     }
   ],
-  "warnings": []
+  "warnings": [
+    "berkshire-hathaway-b: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "xetra-gold: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "allianz: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "microsoft: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "eli-lilly: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "siemens: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "hsbc: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "apple: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "linde: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "ishares-global-titans-50: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "nvidia: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "amd: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "ishares-core-msci-world: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "alphabet-c: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "micron-technology: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "ishares-msci-world-value-factor: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "marvell-technology: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "tsmc-adr: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "broadcom: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "siemens-energy: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "amazon: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "schneider-electric: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "ishares-stoxx-europe-600-acc: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "vaneck-world-equal-weight: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "asml: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "intuitive-surgical: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while.",
+    "thales: Yahoo metadata request failed: Too Many Requests. Rate limited. Try after a while."
+  ]
 }
