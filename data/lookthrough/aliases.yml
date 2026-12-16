@@ -56,6 +56,10 @@
     {
       "alias": "Amazon",
       "instrument_id": "amazon"
+    },
+    {
+      "alias": "ASML",
+      "instrument_id": "asml"
     }
   ]
 }
