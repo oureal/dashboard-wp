@@ -14,6 +14,7 @@ from providers.monega_nav import MonegaNavProvider
 from providers.simple_page import APPROVED as SIMPLE_PAGE_APPROVED
 from providers.simple_page import WISDOMTREE_BID_KIND, WISDOMTREE_ID, SimplePageProvider
 from providers.yfinance_provider import YFinanceProvider
+from us_quote_freshness import us_quote_stale_reason
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -126,6 +127,9 @@ def update_prices(
                     ).to_dict()
                     rate = fx_to_eur(quote["currency"])
                     quote["valuation_price_eur"] = str(Decimal(quote["price"]) * rate)
+                    if reason := us_quote_stale_reason(quote, now):
+                        quote["status"] = "stale"
+                        warnings.append(f"{instrument_id}: {reason}")
                 prices.append(quote)
                 continue
             except ProviderError as error:
