@@ -3160,6 +3160,14 @@
       "net_contributions": 89569.67,
       "gain": 32848.72,
       "simple_return": 0.36673932
+    },
+    {
+      "date": "29.12.2026",
+      "value": 122882.468214,
+      "validated": true,
+      "net_contributions": 89569.67,
+      "gain": 33312.8,
+      "simple_return": 0.37192054
     }
   ]
 }
