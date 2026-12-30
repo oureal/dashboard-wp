@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
   "mode": "dry-run",
-  "price_quality_warnings": [],
+  "price_quality_warnings": [
+    "alphabet-c: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "alphabet-c: using stale price from 2026-12-28T00:00:00-05:00",
+    "amazon: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "amazon: using stale price from 2026-12-28T00:00:00-05:00",
+    "amd: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "amd: using stale price from 2026-12-28T00:00:00-05:00",
+    "apple: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "apple: using stale price from 2026-12-28T00:00:00-05:00",
+    "berkshire-hathaway-b: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "berkshire-hathaway-b: using stale price from 2026-12-28T00:00:00-05:00",
+    "broadcom: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "broadcom: using stale price from 2026-12-28T00:00:00-05:00",
+    "eli-lilly: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "eli-lilly: using stale price from 2026-12-28T00:00:00-05:00",
+    "intuitive-surgical: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "intuitive-surgical: using stale price from 2026-12-28T00:00:00-05:00",
+    "linde: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "linde: using stale price from 2026-12-28T00:00:00-05:00",
+    "marvell-technology: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "marvell-technology: using stale price from 2026-12-28T00:00:00-05:00",
+    "micron-technology: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "micron-technology: using stale price from 2026-12-28T00:00:00-05:00",
+    "microsoft: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "microsoft: using stale price from 2026-12-28T00:00:00-05:00",
+    "nvidia: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "nvidia: using stale price from 2026-12-28T00:00:00-05:00",
+    "tsmc-adr: US quote from 2026-12-28 predates latest closed session 2026-12-29",
+    "tsmc-adr: using stale price from 2026-12-28T00:00:00-05:00"
+  ],
   "positions": [
     {
       "depot": "Depot 1",
@@ -9,9 +38,9 @@
       "quantity": 33.0,
       "price": 589.190002,
       "currency": "USD",
-      "valuation_price_eur": 552.247805,
-      "market_value_eur": 18224.17756,
-      "price_status": "fresh"
+      "valuation_price_eur": 554.309961,
+      "market_value_eur": 18292.228709,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 1",
@@ -39,9 +68,9 @@
       "quantity": 7.0,
       "price": 463.730011,
       "currency": "USD",
-      "valuation_price_eur": 434.654152,
-      "market_value_eur": 3042.579061,
-      "price_status": "fresh"
+      "valuation_price_eur": 436.2772,
+      "market_value_eur": 3053.940397,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 1",
@@ -49,9 +78,9 @@
       "quantity": 2.0,
       "price": 1346.23999,
       "currency": "USD",
-      "valuation_price_eur": 1261.830778,
-      "market_value_eur": 2523.661557,
-      "price_status": "fresh"
+      "valuation_price_eur": 1266.542598,
+      "market_value_eur": 2533.085196,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 1",
@@ -79,9 +108,9 @@
       "quantity": 5.0,
       "price": 343.76001,
       "currency": "USD",
-      "valuation_price_eur": 322.206266,
-      "market_value_eur": 1611.031331,
-      "price_status": "fresh"
+      "valuation_price_eur": 323.409421,
+      "market_value_eur": 1617.047105,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 1",
@@ -89,18 +118,18 @@
       "quantity": 2.0,
       "price": 510.269989,
       "currency": "USD",
-      "valuation_price_eur": 478.276074,
-      "market_value_eur": 956.552148,
-      "price_status": "fresh"
+      "valuation_price_eur": 480.062011,
+      "market_value_eur": 960.124023,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
       "instrument_id": "boerse-de-aktienfonds",
       "quantity": 30.0,
-      "price": 150.32,
+      "price": 150.68,
       "currency": "EUR",
-      "valuation_price_eur": 150.32,
-      "market_value_eur": 4509.6,
+      "valuation_price_eur": 150.68,
+      "market_value_eur": 4520.4,
       "price_status": "fresh"
     },
     {
@@ -119,9 +148,9 @@
       "quantity": 22.0,
       "price": 589.190002,
       "currency": "USD",
-      "valuation_price_eur": 552.247805,
-      "market_value_eur": 12149.451707,
-      "price_status": "fresh"
+      "valuation_price_eur": 554.309961,
+      "market_value_eur": 12194.819139,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
@@ -129,9 +158,9 @@
       "quantity": 25.0,
       "price": 141.850006,
       "currency": "USD",
-      "valuation_price_eur": 132.956014,
-      "market_value_eur": 3323.900362,
-      "price_status": "fresh"
+      "valuation_price_eur": 133.452487,
+      "market_value_eur": 3336.312183,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
@@ -139,9 +168,9 @@
       "quantity": 9.0,
       "price": 484.130005,
       "currency": "USD",
-      "valuation_price_eur": 453.775066,
-      "market_value_eur": 4083.975597,
-      "price_status": "fresh"
+      "valuation_price_eur": 455.469514,
+      "market_value_eur": 4099.225626,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
@@ -159,9 +188,9 @@
       "quantity": 11.0,
       "price": 285.76001,
       "currency": "USD",
-      "valuation_price_eur": 267.842865,
-      "market_value_eur": 2946.271512,
-      "price_status": "fresh"
+      "valuation_price_eur": 268.84302,
+      "market_value_eur": 2957.273224,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
@@ -169,9 +198,9 @@
       "quantity": 2.0,
       "price": 746.26001,
       "currency": "USD",
-      "valuation_price_eur": 699.469527,
-      "market_value_eur": 1398.939054,
-      "price_status": "fresh"
+      "valuation_price_eur": 702.081426,
+      "market_value_eur": 1404.162851,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
@@ -197,10 +226,10 @@
       "depot": "Depot 2",
       "instrument_id": "wisdomtree-physical-bitcoin",
       "quantity": 60.0,
-      "price": 10.8374,
+      "price": 10.7678,
       "currency": "EUR",
-      "valuation_price_eur": 10.8374,
-      "market_value_eur": 650.244,
+      "valuation_price_eur": 10.7678,
+      "market_value_eur": 646.068,
       "price_status": "fresh"
     },
     {
@@ -209,9 +238,9 @@
       "quantity": 5.0,
       "price": 161.910004,
       "currency": "USD",
-      "valuation_price_eur": 151.758251,
-      "market_value_eur": 758.791254,
-      "price_status": "fresh"
+      "valuation_price_eur": 152.324933,
+      "market_value_eur": 761.624666,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
@@ -219,9 +248,9 @@
       "quantity": 2.0,
       "price": 348.029999,
       "currency": "USD",
-      "valuation_price_eur": 326.208527,
-      "market_value_eur": 652.417054,
-      "price_status": "fresh"
+      "valuation_price_eur": 327.426627,
+      "market_value_eur": 654.853253,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
@@ -229,9 +258,9 @@
       "quantity": 2.0,
       "price": 404.119995,
       "currency": "USD",
-      "valuation_price_eur": 378.781682,
-      "market_value_eur": 757.563364,
-      "price_status": "fresh"
+      "valuation_price_eur": 380.196096,
+      "market_value_eur": 760.392192,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
@@ -249,18 +278,18 @@
       "quantity": 2.0,
       "price": 274.040009,
       "currency": "USD",
-      "valuation_price_eur": 256.857707,
-      "market_value_eur": 513.715414,
-      "price_status": "fresh"
+      "valuation_price_eur": 257.816843,
+      "market_value_eur": 515.633686,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
       "instrument_id": "schneider-electric",
       "quantity": 6.0,
-      "price": 235.850006,
+      "price": 236.949997,
       "currency": "EUR",
-      "valuation_price_eur": 235.850006,
-      "market_value_eur": 1415.100037,
+      "valuation_price_eur": 236.949997,
+      "market_value_eur": 1421.699982,
       "price_status": "fresh"
     },
     {
@@ -299,39 +328,39 @@
       "quantity": 2.0,
       "price": 436.399994,
       "currency": "USD",
-      "valuation_price_eur": 409.037726,
-      "market_value_eur": 818.075452,
-      "price_status": "fresh"
+      "valuation_price_eur": 410.565119,
+      "market_value_eur": 821.130238,
+      "price_status": "stale"
     },
     {
       "depot": "Depot 2",
       "instrument_id": "thales",
       "quantity": 3.0,
-      "price": 283.100006,
+      "price": 286.200012,
       "currency": "EUR",
-      "valuation_price_eur": 283.100006,
-      "market_value_eur": 849.300018,
+      "valuation_price_eur": 286.200012,
+      "market_value_eur": 858.600037,
       "price_status": "fresh"
     }
   ],
   "cash": 4054.9,
-  "total": 122882.468214,
-  "direct_total": 68200.270459,
-  "fund_etf_total": 43279.813963,
+  "total": 123105.742239,
+  "direct_total": 68416.920484,
+  "fund_etf_total": 43290.613963,
   "gold": 6697.239792,
-  "bitcoin_etp": 650.244,
-  "resolved": 91374.420049,
-  "unresolved": 31508.048165,
+  "bitcoin_etp": 646.068,
+  "resolved": 91601.870073,
+  "unresolved": 31503.872166,
   "companies": [
     {
       "name": "Berkshire Hathaway",
       "sector": "Financials",
-      "direct": 30373.629267,
-      "indirect": 137.807418,
-      "total": 30511.436685,
+      "direct": 30487.047848,
+      "indirect": 138.072426,
+      "total": 30625.120273,
       "sources": {
-        "direct": 30373.629267,
-        "boerse-de-aktienfonds": 110.655444,
+        "direct": 30487.047848,
+        "boerse-de-aktienfonds": 110.920452,
         "ishares-core-msci-world": 27.151974
       }
     },
@@ -339,23 +368,23 @@
       "name": "Allianz",
       "sector": "Financials",
       "direct": 5832.0,
-      "indirect": 121.866409,
-      "total": 5953.866409,
+      "indirect": 122.141153,
+      "total": 5954.141153,
       "sources": {
         "direct": 5832.0,
-        "boerse-de-aktienfonds": 114.721152,
+        "boerse-de-aktienfonds": 114.995897,
         "ishares-core-msci-world": 7.145256
       }
     },
     {
       "name": "Nvidia",
       "sector": "Information Technology",
-      "direct": 3323.900362,
-      "indirect": 1420.962245,
-      "total": 4744.862607,
+      "direct": 3336.312183,
+      "indirect": 1421.250489,
+      "total": 4757.562673,
       "sources": {
-        "direct": 3323.900362,
-        "boerse-de-aktienfonds": 120.35788,
+        "direct": 3336.312183,
+        "boerse-de-aktienfonds": 120.646124,
         "ishares-global-titans-50": 1110.183288,
         "ishares-core-msci-world": 190.421078
       }
@@ -363,12 +392,12 @@
     {
       "name": "Microsoft",
       "sector": "Information Technology",
-      "direct": 3042.579061,
-      "indirect": 1311.100672,
-      "total": 4353.679733,
+      "direct": 3053.940397,
+      "indirect": 1311.375636,
+      "total": 4365.316032,
       "sources": {
-        "direct": 3042.579061,
-        "boerse-de-aktienfonds": 114.812535,
+        "direct": 3053.940397,
+        "boerse-de-aktienfonds": 115.087498,
         "ishares-global-titans-50": 1083.750352,
         "ishares-core-msci-world": 112.537785
       }
@@ -376,12 +405,12 @@
     {
       "name": "Alphabet",
       "sector": "Communication",
-      "direct": 2946.271512,
-      "indirect": 1329.498227,
-      "total": 4275.769739,
+      "direct": 2957.273224,
+      "indirect": 1329.764243,
+      "total": 4287.037467,
       "sources": {
-        "direct": 2946.271512,
-        "boerse-de-aktienfonds": 111.076461,
+        "direct": 2957.273224,
+        "boerse-de-aktienfonds": 111.342477,
         "ishares-global-titans-50": 1071.229488,
         "ishares-core-msci-world": 147.192278
       }
@@ -389,24 +418,24 @@
     {
       "name": "AMD",
       "sector": "Information Technology",
-      "direct": 4083.975597,
-      "indirect": 147.233325,
-      "total": 4231.208922,
+      "direct": 4099.225626,
+      "indirect": 147.508072,
+      "total": 4246.733698,
       "sources": {
-        "direct": 4083.975597,
-        "boerse-de-aktienfonds": 114.722409,
+        "direct": 4099.225626,
+        "boerse-de-aktienfonds": 114.997156,
         "ishares-core-msci-world": 32.510916
       }
     },
     {
       "name": "Apple",
       "sector": "Information Technology",
-      "direct": 1611.031331,
-      "indirect": 1544.487122,
-      "total": 3155.518453,
+      "direct": 1617.047105,
+      "indirect": 1544.781912,
+      "total": 3161.829017,
       "sources": {
-        "direct": 1611.031331,
-        "boerse-de-aktienfonds": 123.091466,
+        "direct": 1617.047105,
+        "boerse-de-aktienfonds": 123.386257,
         "ishares-global-titans-50": 1227.044686,
         "ishares-core-msci-world": 194.350969
       }
@@ -414,12 +443,12 @@
     {
       "name": "Eli Lilly",
       "sector": "Health Care",
-      "direct": 2523.661557,
-      "indirect": 522.892886,
-      "total": 3046.554443,
+      "direct": 2533.085196,
+      "indirect": 523.149928,
+      "total": 3056.235123,
       "sources": {
-        "direct": 2523.661557,
-        "boerse-de-aktienfonds": 107.329215,
+        "direct": 2533.085196,
+        "boerse-de-aktienfonds": 107.586257,
         "ishares-global-titans-50": 378.408339,
         "ishares-core-msci-world": 37.155332
       }
@@ -435,39 +464,39 @@
       }
     },
     {
-      "name": "ASML",
-      "sector": "Information Technology",
-      "direct": 1298.0,
-      "indirect": 428.691203,
-      "total": 1726.691203,
-      "sources": {
-        "direct": 1298.0,
-        "boerse-de-aktienfonds": 109.705151,
-        "ishares-global-titans-50": 290.76229,
-        "ishares-core-msci-world": 28.223762
-      }
-    },
-    {
       "name": "Amazon",
       "sector": "Consumer Discretionary",
-      "direct": 513.715414,
-      "indirect": 1212.795053,
-      "total": 1726.510468,
+      "direct": 515.633686,
+      "indirect": 1213.067187,
+      "total": 1728.700873,
       "sources": {
-        "direct": 513.715414,
-        "boerse-de-aktienfonds": 113.631019,
+        "direct": 515.633686,
+        "boerse-de-aktienfonds": 113.903152,
         "ishares-global-titans-50": 1003.060339,
         "ishares-core-msci-world": 96.103696
       }
     },
     {
+      "name": "ASML",
+      "sector": "Information Technology",
+      "direct": 1298.0,
+      "indirect": 428.953935,
+      "total": 1726.953935,
+      "sources": {
+        "direct": 1298.0,
+        "boerse-de-aktienfonds": 109.967883,
+        "ishares-global-titans-50": 290.76229,
+        "ishares-core-msci-world": 28.223762
+      }
+    },
+    {
       "name": "Micron Technology",
       "sector": "Information Technology",
-      "direct": 1398.939054,
+      "direct": 1404.162851,
       "indirect": 200.110686,
-      "total": 1599.049739,
+      "total": 1604.273537,
       "sources": {
-        "direct": 1398.939054,
+        "direct": 1404.162851,
         "ishares-core-msci-world": 38.227121,
         "ishares-msci-world-value-factor": 161.883565
       }
@@ -488,11 +517,11 @@
     {
       "name": "Broadcom",
       "sector": "Information Technology",
-      "direct": 757.563364,
+      "direct": 760.392192,
       "indirect": 793.018266,
-      "total": 1550.58163,
+      "total": 1553.410458,
       "sources": {
-        "direct": 757.563364,
+        "direct": 760.392192,
         "ishares-global-titans-50": 726.21012,
         "ishares-core-msci-world": 66.808146
       }
@@ -500,23 +529,23 @@
     {
       "name": "TSMC",
       "sector": "Information Technology",
-      "direct": 652.417054,
-      "indirect": 862.723305,
-      "total": 1515.140359,
+      "direct": 654.853253,
+      "indirect": 862.97694,
+      "total": 1517.830194,
       "sources": {
-        "direct": 652.417054,
-        "boerse-de-aktienfonds": 105.906628,
+        "direct": 654.853253,
+        "boerse-de-aktienfonds": 106.160263,
         "ishares-global-titans-50": 756.816677
       }
     },
     {
       "name": "Schneider Electric SE",
       "sector": "Industrials",
-      "direct": 1415.100037,
+      "direct": 1421.699982,
       "indirect": 0.0,
-      "total": 1415.100037,
+      "total": 1421.699982,
       "sources": {
-        "direct": 1415.100037
+        "direct": 1421.699982
       }
     },
     {
@@ -533,11 +562,11 @@
     {
       "name": "Linde",
       "sector": "Materials",
-      "direct": 956.552148,
+      "direct": 960.124023,
       "indirect": 108.421802,
-      "total": 1064.97395,
+      "total": 1068.545825,
       "sources": {
-        "direct": 956.552148,
+        "direct": 960.124023,
         "ishares-global-titans-50": 98.775706,
         "ishares-core-msci-world": 9.646096
       }
@@ -545,31 +574,31 @@
     {
       "name": "Thales S.A.",
       "sector": "Industrials",
-      "direct": 849.300018,
+      "direct": 858.600037,
       "indirect": 0.0,
-      "total": 849.300018,
+      "total": 858.600037,
       "sources": {
-        "direct": 849.300018
+        "direct": 858.600037
       }
     },
     {
       "name": "Intuitive Surgical Inc.",
       "sector": "Health Care",
-      "direct": 818.075452,
+      "direct": 821.130238,
       "indirect": 0.0,
-      "total": 818.075452,
+      "total": 821.130238,
       "sources": {
-        "direct": 818.075452
+        "direct": 821.130238
       }
     },
     {
       "name": "Marvell Technology Inc",
       "sector": "Information Technology",
-      "direct": 758.791254,
+      "direct": 761.624666,
       "indirect": 6.430731,
-      "total": 765.221984,
+      "total": 768.055397,
       "sources": {
-        "direct": 758.791254,
+        "direct": 761.624666,
         "ishares-core-msci-world": 6.430731
       }
     },
@@ -610,10 +639,10 @@
       "name": "Visa",
       "sector": "Financials",
       "direct": 0.0,
-      "indirect": 385.620134,
-      "total": 385.620134,
+      "indirect": 385.889081,
+      "total": 385.889081,
       "sources": {
-        "boerse-de-aktienfonds": 112.300187,
+        "boerse-de-aktienfonds": 112.569134,
         "ishares-global-titans-50": 249.026076,
         "ishares-core-msci-world": 24.293871
       }
@@ -632,10 +661,10 @@
       "name": "Mastercard",
       "sector": "Financials",
       "direct": 0.0,
-      "indirect": 314.113357,
-      "total": 314.113357,
+      "indirect": 314.386379,
+      "total": 314.386379,
       "sources": {
-        "boerse-de-aktienfonds": 114.002082,
+        "boerse-de-aktienfonds": 114.275105,
         "ishares-global-titans-50": 182.248134,
         "ishares-core-msci-world": 17.863141
       }
@@ -644,10 +673,10 @@
       "name": "Caterpillar",
       "sector": "Industrials",
       "direct": 0.0,
-      "indirect": 284.567845,
-      "total": 284.567845,
+      "indirect": 284.814368,
+      "total": 284.814368,
       "sources": {
-        "boerse-de-aktienfonds": 102.93737,
+        "boerse-de-aktienfonds": 103.183894,
         "ishares-global-titans-50": 165.553648,
         "ishares-core-msci-world": 16.076826
       }
@@ -678,10 +707,10 @@
       "name": "Netflix",
       "sector": "Communication",
       "direct": 0.0,
-      "indirect": 249.696632,
-      "total": 249.696632,
+      "indirect": 249.958157,
+      "total": 249.958157,
       "sources": {
-        "boerse-de-aktienfonds": 109.201378,
+        "boerse-de-aktienfonds": 109.462903,
         "ishares-global-titans-50": 127.991056,
         "ishares-core-msci-world": 12.504198
       }
@@ -713,10 +742,10 @@
       "name": "McDonald's",
       "sector": "Consumer Discretionary",
       "direct": 0.0,
-      "indirect": 200.036884,
-      "total": 200.036884,
+      "indirect": 200.307215,
+      "total": 200.307215,
       "sources": {
-        "boerse-de-aktienfonds": 112.878296,
+        "boerse-de-aktienfonds": 113.148627,
         "ishares-global-titans-50": 79.298806,
         "ishares-core-msci-world": 7.859782
       }
@@ -725,10 +754,10 @@
       "name": "SAP",
       "sector": "Information Technology",
       "direct": 0.0,
-      "indirect": 183.908129,
-      "total": 183.908129,
+      "indirect": 184.176574,
+      "total": 184.176574,
       "sources": {
-        "boerse-de-aktienfonds": 112.090664,
+        "boerse-de-aktienfonds": 112.359109,
         "ishares-global-titans-50": 65.386735,
         "ishares-core-msci-world": 6.430731
       }
@@ -737,10 +766,10 @@
       "name": "LVMH",
       "sector": "Consumer Discretionary",
       "direct": 0.0,
-      "indirect": 177.333642,
-      "total": 177.333642,
+      "indirect": 177.60138,
+      "total": 177.60138,
       "sources": {
-        "boerse-de-aktienfonds": 111.795531,
+        "boerse-de-aktienfonds": 112.063269,
         "ishares-global-titans-50": 59.821906,
         "ishares-core-msci-world": 5.716205
       }
@@ -837,10 +866,10 @@
       "name": "Walmart",
       "sector": "Consumer Staples",
       "direct": 0.0,
-      "indirect": 130.458445,
-      "total": 130.458445,
+      "indirect": 130.722965,
+      "total": 130.722965,
       "sources": {
-        "boerse-de-aktienfonds": 110.451728,
+        "boerse-de-aktienfonds": 110.716247,
         "ishares-core-msci-world": 20.006717
       }
     },
@@ -859,10 +888,10 @@
       "name": "Nasdaq Inc.",
       "sector": "Financials",
       "direct": 0.0,
-      "indirect": 127.727505,
-      "total": 127.727505,
+      "indirect": 128.02912,
+      "total": 128.02912,
       "sources": {
-        "boerse-de-aktienfonds": 125.941191,
+        "boerse-de-aktienfonds": 126.242806,
         "ishares-core-msci-world": 1.786314
       }
     },
@@ -870,10 +899,10 @@
       "name": "BlackRock",
       "sector": "Financials",
       "direct": 0.0,
-      "indirect": 126.239469,
-      "total": 126.239469,
+      "indirect": 126.526397,
+      "total": 126.526397,
       "sources": {
-        "boerse-de-aktienfonds": 119.808738,
+        "boerse-de-aktienfonds": 120.095667,
         "ishares-core-msci-world": 6.430731
       }
     },
@@ -892,10 +921,10 @@
       "name": "Costco Wholesale",
       "sector": "Consumer Staples",
       "direct": 0.0,
-      "indirect": 124.347647,
-      "total": 124.347647,
+      "indirect": 124.605233,
+      "total": 124.605233,
       "sources": {
-        "boerse-de-aktienfonds": 107.556295,
+        "boerse-de-aktienfonds": 107.813881,
         "ishares-core-msci-world": 16.791352
       }
     },
@@ -903,10 +932,10 @@
       "name": "Home Depot",
       "sector": "Consumer Discretionary",
       "direct": 0.0,
-      "indirect": 122.724579,
-      "total": 122.724579,
+      "indirect": 122.985123,
+      "total": 122.985123,
       "sources": {
-        "boerse-de-aktienfonds": 108.79133,
+        "boerse-de-aktienfonds": 109.051873,
         "ishares-core-msci-world": 13.93325
       }
     },
@@ -914,10 +943,10 @@
       "name": "S&P Global",
       "sector": "Financials",
       "direct": 0.0,
-      "indirect": 121.545523,
-      "total": 121.545523,
+      "indirect": 121.822922,
+      "total": 121.822922,
       "sources": {
-        "boerse-de-aktienfonds": 115.829318,
+        "boerse-de-aktienfonds": 116.106717,
         "ishares-core-msci-world": 5.716205
       }
     },
@@ -948,10 +977,10 @@
       "name": "MSCI Inc.",
       "sector": "Financials",
       "direct": 0.0,
-      "indirect": 120.113309,
-      "total": 120.113309,
+      "indirect": 120.39669,
+      "total": 120.39669,
       "sources": {
-        "boerse-de-aktienfonds": 118.326995,
+        "boerse-de-aktienfonds": 118.610376,
         "ishares-core-msci-world": 1.786314
       }
     },
@@ -959,10 +988,10 @@
       "name": "Waste Management",
       "sector": "Industrials",
       "direct": 0.0,
-      "indirect": 120.039196,
-      "total": 120.039196,
+      "indirect": 120.317266,
+      "total": 120.317266,
       "sources": {
-        "boerse-de-aktienfonds": 116.109305,
+        "boerse-de-aktienfonds": 116.387375,
         "ishares-core-msci-world": 3.929891
       }
     },
@@ -970,10 +999,10 @@
       "name": "Danaher",
       "sector": "Health Care",
       "direct": 0.0,
-      "indirect": 119.777912,
-      "total": 119.777912,
+      "indirect": 120.052789,
+      "total": 120.052789,
       "sources": {
-        "boerse-de-aktienfonds": 114.776233,
+        "boerse-de-aktienfonds": 115.05111,
         "ishares-core-msci-world": 5.001679
       }
     },
@@ -981,10 +1010,10 @@
       "name": "Cintas",
       "sector": "Industrials",
       "direct": 0.0,
-      "indirect": 119.640498,
-      "total": 119.640498,
+      "indirect": 119.920179,
+      "total": 119.920179,
       "sources": {
-        "boerse-de-aktienfonds": 116.782396,
+        "boerse-de-aktienfonds": 117.062077,
         "ishares-core-msci-world": 2.858102
       }
     },
@@ -1003,20 +1032,20 @@
       "name": "T-Mobile US",
       "sector": "Nicht klassifiziert",
       "direct": 0.0,
-      "indirect": 118.532987,
-      "total": 118.532987,
+      "indirect": 118.816861,
+      "total": 118.816861,
       "sources": {
-        "boerse-de-aktienfonds": 118.532987
+        "boerse-de-aktienfonds": 118.816861
       }
     },
     {
       "name": "TJX Companies",
       "sector": "Consumer Discretionary",
       "direct": 0.0,
-      "indirect": 118.024399,
-      "total": 118.024399,
+      "indirect": 118.290798,
+      "total": 118.290798,
       "sources": {
-        "boerse-de-aktienfonds": 111.236405,
+        "boerse-de-aktienfonds": 111.502804,
         "ishares-core-msci-world": 6.787993
       }
     },
@@ -1024,10 +1053,10 @@
       "name": "Deutsche Börse",
       "sector": "Financials",
       "direct": 0.0,
-      "indirect": 116.929047,
-      "total": 116.929047,
+      "indirect": 117.203945,
+      "total": 117.203945,
       "sources": {
-        "boerse-de-aktienfonds": 114.78547,
+        "boerse-de-aktienfonds": 115.060368,
         "ishares-core-msci-world": 2.143577
       }
     },
@@ -1035,20 +1064,20 @@
       "name": "Hannover Rück",
       "sector": "Nicht klassifiziert",
       "direct": 0.0,
-      "indirect": 115.509633,
-      "total": 115.509633,
+      "indirect": 115.786266,
+      "total": 115.786266,
       "sources": {
-        "boerse-de-aktienfonds": 115.509633
+        "boerse-de-aktienfonds": 115.786266
       }
     },
     {
       "name": "Yum! Brands",
       "sector": "Consumer Discretionary",
       "direct": 0.0,
-      "indirect": 114.919604,
-      "total": 114.919604,
+      "indirect": 115.190546,
+      "total": 115.190546,
       "sources": {
-        "boerse-de-aktienfonds": 113.13329,
+        "boerse-de-aktienfonds": 113.404232,
         "ishares-core-msci-world": 1.786314
       }
     },
@@ -1056,10 +1085,10 @@
       "name": "Booking Holdings",
       "sector": "Consumer Discretionary",
       "direct": 0.0,
-      "indirect": 114.771276,
-      "total": 114.771276,
+      "indirect": 115.031595,
+      "total": 115.031595,
       "sources": {
-        "boerse-de-aktienfonds": 108.697808,
+        "boerse-de-aktienfonds": 108.958127,
         "ishares-core-msci-world": 6.073468
       }
     },
@@ -1067,10 +1096,10 @@
       "name": "Stryker",
       "sector": "Health Care",
       "direct": 0.0,
-      "indirect": 114.255653,
-      "total": 114.255653,
+      "indirect": 114.519015,
+      "total": 114.519015,
       "sources": {
-        "boerse-de-aktienfonds": 109.968499,
+        "boerse-de-aktienfonds": 110.231861,
         "ishares-core-msci-world": 4.287154
       }
     },
@@ -1078,10 +1107,10 @@
       "name": "Amphenol",
       "sector": "Information Technology",
       "direct": 0.0,
-      "indirect": 113.88555,
-      "total": 113.88555,
+      "indirect": 114.140326,
+      "total": 114.140326,
       "sources": {
-        "boerse-de-aktienfonds": 106.383031,
+        "boerse-de-aktienfonds": 106.637807,
         "ishares-core-msci-world": 7.502519
       }
     },
@@ -1089,10 +1118,10 @@
       "name": "L'Oréal",
       "sector": "Consumer Staples",
       "direct": 0.0,
-      "indirect": 113.296205,
-      "total": 113.296205,
+      "indirect": 113.558125,
+      "total": 113.558125,
       "sources": {
-        "boerse-de-aktienfonds": 109.366314,
+        "boerse-de-aktienfonds": 109.628234,
         "ishares-core-msci-world": 3.929891
       }
     },
@@ -1112,10 +1141,10 @@
       "name": "Ecolab",
       "sector": "Materials",
       "direct": 0.0,
-      "indirect": 112.305781,
-      "total": 112.305781,
+      "indirect": 112.567896,
+      "total": 112.567896,
       "sources": {
-        "boerse-de-aktienfonds": 109.447678,
+        "boerse-de-aktienfonds": 109.709794,
         "ishares-core-msci-world": 2.858102
       }
     },
@@ -1123,20 +1152,20 @@
       "name": "Lindt & Sprüngli",
       "sector": "Nicht klassifiziert",
       "direct": 0.0,
-      "indirect": 108.597461,
-      "total": 108.597461,
+      "indirect": 108.85754,
+      "total": 108.85754,
       "sources": {
-        "boerse-de-aktienfonds": 108.597461
+        "boerse-de-aktienfonds": 108.85754
       }
     },
     {
       "name": "Autozone",
       "sector": "Nicht klassifiziert",
       "direct": 0.0,
-      "indirect": 108.353028,
-      "total": 108.353028,
+      "indirect": 108.612522,
+      "total": 108.612522,
       "sources": {
-        "boerse-de-aktienfonds": 108.353028
+        "boerse-de-aktienfonds": 108.612522
       }
     },
     {
@@ -13330,39 +13359,39 @@
   "sectors": [
     {
       "name": "Financials",
-      "value": 40680.353545
+      "value": 40796.278068
     },
     {
       "name": "Information Technology",
-      "value": 25336.893132
+      "value": 25397.426662
     },
     {
       "name": "Health Care",
-      "value": 5666.849941
+      "value": 5680.123647
     },
     {
       "name": "Communication",
-      "value": 5359.059989
+      "value": 5370.589243
     },
     {
       "name": "Industrials",
-      "value": 4686.14911
+      "value": 4702.853348
     },
     {
       "name": "Consumer Discretionary",
-      "value": 3403.422213
+      "value": 3407.208892
     },
     {
       "name": "Nicht klassifiziert",
-      "value": 2835.093055
+      "value": 2836.173134
     },
     {
       "name": "Materials",
-      "value": 1318.485685
+      "value": 1322.319674
     },
     {
       "name": "Consumer Staples",
-      "value": 1217.484199
+      "value": 1218.268225
     },
     {
       "name": "Energy",
@@ -13380,11 +13409,11 @@
   "sources": [
     {
       "name": "direct",
-      "value": 68200.270482
+      "value": 68416.920506
     },
     {
       "name": "boerse-de-aktienfonds",
-      "value": 4509.6
+      "value": 4520.4
     },
     {
       "name": "ishares-global-titans-50",
@@ -13402,7 +13431,7 @@
   "assets": [
     {
       "name": "berkshire-hathaway-b",
-      "value": 30373.629267
+      "value": 30487.047848
     },
     {
       "name": "xetra-gold",
@@ -13414,11 +13443,11 @@
     },
     {
       "name": "microsoft",
-      "value": 3042.579061
+      "value": 3053.940397
     },
     {
       "name": "eli-lilly",
-      "value": 2523.661557
+      "value": 2533.085196
     },
     {
       "name": "siemens",
@@ -13430,15 +13459,15 @@
     },
     {
       "name": "apple",
-      "value": 1611.031331
+      "value": 1617.047105
     },
     {
       "name": "linde",
-      "value": 956.552148
+      "value": 960.124023
     },
     {
       "name": "boerse-de-aktienfonds",
-      "value": 4509.6
+      "value": 4520.4
     },
     {
       "name": "ishares-global-titans-50",
@@ -13446,11 +13475,11 @@
     },
     {
       "name": "nvidia",
-      "value": 3323.900362
+      "value": 3336.312183
     },
     {
       "name": "amd",
-      "value": 4083.975597
+      "value": 4099.225626
     },
     {
       "name": "ishares-core-msci-world",
@@ -13458,11 +13487,11 @@
     },
     {
       "name": "alphabet-c",
-      "value": 2946.271512
+      "value": 2957.273224
     },
     {
       "name": "micron-technology",
-      "value": 1398.939054
+      "value": 1404.162851
     },
     {
       "name": "ishares-msci-world-value-factor",
@@ -13470,19 +13499,19 @@
     },
     {
       "name": "wisdomtree-physical-bitcoin",
-      "value": 650.244
+      "value": 646.068
     },
     {
       "name": "marvell-technology",
-      "value": 758.791254
+      "value": 761.624666
     },
     {
       "name": "tsmc-adr",
-      "value": 652.417054
+      "value": 654.853253
     },
     {
       "name": "broadcom",
-      "value": 757.563364
+      "value": 760.392192
     },
     {
       "name": "siemens-energy",
@@ -13490,11 +13519,11 @@
     },
     {
       "name": "amazon",
-      "value": 513.715414
+      "value": 515.633686
     },
     {
       "name": "schneider-electric",
-      "value": 1415.100037
+      "value": 1421.699982
     },
     {
       "name": "ishares-stoxx-europe-600-acc",
@@ -13506,20 +13535,20 @@
     },
     {
       "name": "intuitive-surgical",
-      "value": 818.075452
+      "value": 821.130238
     },
     {
       "name": "thales",
-      "value": 849.300018
+      "value": 858.600037
     },
     {
       "name": "cash",
       "value": 4054.9
     }
   ],
-  "top10": 64383.688139,
-  "top20": 77755.964554,
-  "hhi": 724.322603,
+  "top10": 64566.776254,
+  "top20": 77972.765222,
+  "hhi": 726.71164,
   "validations": {
     "resolved_plus_unresolved_equals_total": true,
     "company_exposures_equal_resolved": true,
